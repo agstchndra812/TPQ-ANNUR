@@ -1,0 +1,10 @@
+{
+  "buildpacks": [
+    {
+      "id": "heroku/php"
+    },
+    {
+      "id": "heroku/nodejs"
+    }
+  ]
+}
