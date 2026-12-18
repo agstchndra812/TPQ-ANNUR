@@ -20,6 +20,7 @@ class DashboardController extends Controller
             'santri_aktif' => Santri::where('status_aktif', true)->count(),
             'total_orang_tua' => OrangTua::count(),
             'total_guru' => User::where('role', 'guru')->count(),
+            'total_user' => User::count(),
         ];
 
         return view('superadmin.dashboard', compact('stats'));

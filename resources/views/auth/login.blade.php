@@ -4,12 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masuk - TPQ Annur Bogor</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <!-- Animate.css for smooth animations -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 </head>
 <body class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 min-h-screen flex items-center justify-center p-4">
     <div class="max-w-md w-full">
+        <!-- Back to Landing Page -->
+        <div class="mb-4">
+            <a href="{{ route('home') }}" class="btn btn-sm btn-ghost text-emerald-100 hover:bg-white/10 hover:text-white gap-1.5 px-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Kembali ke Beranda
+            </a>
+        </div>
+
         <!-- Logo & Header -->
         <div class="text-center mb-6">
             <div class="inline-flex p-3 bg-white/10 backdrop-blur-md rounded-2xl shadow-inner mb-3">

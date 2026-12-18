@@ -32,8 +32,8 @@
                             5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
                             9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember'
                         ];
-                        $curBulan = request('bulan', $currentMonth);
-                        $curTahun = request('tahun', $currentYear);
+                        $curBulan = $currentMonth;
+                        $curTahun = $currentYear;
                     @endphp
                     @foreach($months as $num => $name)
                         <option value="{{ $num }}" {{ $curBulan == $num ? 'selected' : '' }}>{{ $name }}</option>

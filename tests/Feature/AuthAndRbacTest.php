@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\OrangTua;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -17,29 +16,49 @@ class AuthAndRbacTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('TPQ ANNUR BOGOR');
+        $response->assertSee(route('home'));
     }
 
-    public function test_root_redirects_to_login(): void
+    public function test_landing_page_can_be_rendered(): void
     {
         $response = $this->get('/');
 
-        $response->assertRedirect('/login');
+        $response->assertStatus(200);
+        $response->assertSee('TPQ ANNUR');
+        $response->assertSee('Ciapus, Kec. Tamansari');
+        $response->assertSee(route('login'));
     }
 
-    public function test_admin_can_authenticate_and_redirect_to_admin_dashboard(): void
+    public function test_superadmin_can_authenticate_and_redirect_to_superadmin_dashboard(): void
     {
-        $admin = User::factory()->create([
-            'email' => 'admin@tpqannur.com',
-            'role' => 'admin',
+        $superadmin = User::factory()->create([
+            'email' => 'kepala@tpqannur.com',
+            'role' => 'superadmin',
         ]);
 
         $response = $this->post('/login', [
-            'email' => 'admin@tpqannur.com',
+            'email' => 'kepala@tpqannur.com',
             'password' => 'password',
         ]);
 
-        $this->assertAuthenticatedAs($admin);
-        $response->assertRedirect(route('admin.dashboard'));
+        $this->assertAuthenticatedAs($superadmin);
+        $response->assertRedirect(route('superadmin.dashboard'));
+    }
+
+    public function test_guru_can_authenticate_and_redirect_to_guru_dashboard(): void
+    {
+        $guru = User::factory()->create([
+            'email' => 'guru@tpqannur.com',
+            'role' => 'guru',
+        ]);
+
+        $response = $this->post('/login', [
+            'email' => 'guru@tpqannur.com',
+            'password' => 'password',
+        ]);
+
+        $this->assertAuthenticatedAs($guru);
+        $response->assertRedirect(route('guru.dashboard'));
     }
 
     public function test_parent_can_authenticate_and_redirect_to_parent_dashboard(): void
@@ -58,22 +77,39 @@ class AuthAndRbacTest extends TestCase
         $response->assertRedirect(route('parent.dashboard'));
     }
 
-    public function test_parent_cannot_access_admin_dashboard(): void
+    public function test_parent_cannot_access_superadmin_or_guru_dashboard(): void
     {
         $parent = User::factory()->create([
             'role' => 'parent',
         ]);
 
-        $response = $this->actingAs($parent)->get('/admin/dashboard');
-
-        $response->assertStatus(403);
+        $this->actingAs($parent)->get(route('superadmin.dashboard'))->assertStatus(403);
+        $this->actingAs($parent)->get(route('guru.dashboard'))->assertStatus(403);
     }
 
-    public function test_unauthenticated_user_cannot_access_admin_dashboard(): void
+    public function test_guru_cannot_access_superadmin_dashboard(): void
     {
-        $response = $this->get('/admin/dashboard');
+        $guru = User::factory()->create([
+            'role' => 'guru',
+        ]);
 
-        $response->assertRedirect('/login');
+        $this->actingAs($guru)->get(route('superadmin.dashboard'))->assertStatus(403);
+    }
+
+    public function test_superadmin_cannot_access_guru_dashboard(): void
+    {
+        $superadmin = User::factory()->create([
+            'role' => 'superadmin',
+        ]);
+
+        $this->actingAs($superadmin)->get(route('guru.dashboard'))->assertStatus(403);
+    }
+
+    public function test_unauthenticated_user_cannot_access_protected_dashboards(): void
+    {
+        $this->get(route('superadmin.dashboard'))->assertRedirect('/login');
+        $this->get(route('guru.dashboard'))->assertRedirect('/login');
+        $this->get(route('parent.dashboard'))->assertRedirect('/login');
     }
 
     public function test_user_can_logout(): void
@@ -86,4 +122,3 @@ class AuthAndRbacTest extends TestCase
         $response->assertRedirect('/login');
     }
 }
-

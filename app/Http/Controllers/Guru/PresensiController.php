@@ -17,7 +17,13 @@ class PresensiController extends Controller
      */
     public function index(Request $request): View
     {
-        $tanggal = $request->query('tanggal', Carbon::today()->format('Y-m-d'));
+        $tanggalInput = $request->query('tanggal');
+        try {
+            $tanggal = $tanggalInput ? Carbon::parse($tanggalInput)->format('Y-m-d') : Carbon::today()->format('Y-m-d');
+        } catch (\Throwable) {
+            $tanggal = Carbon::today()->format('Y-m-d');
+        }
+
         $jilid = $request->query('jilid');
 
         $santriQuery = Santri::where('status_aktif', true);
@@ -29,7 +35,7 @@ class PresensiController extends Controller
         $santriList = $santriQuery->orderBy('nama_lengkap')->get();
 
         // Load existing presensi
-        $existingPresensi = Presensi::where('tanggal', $tanggal)
+        $existingPresensi = Presensi::whereDate('tanggal', $tanggal)
             ->whereIn('santri_id', $santriList->pluck('id'))
             ->get()
             ->keyBy('santri_id');
@@ -39,6 +45,7 @@ class PresensiController extends Controller
         return view('guru.presensi.index', [
             'santriList' => $santriList,
             'existingPresensi' => $existingPresensi,
+            'sudahDiisi' => $existingPresensi->isNotEmpty(),
             'tanggal' => $tanggal,
             'daftarJilid' => $daftarJilid,
             'selectedJilid' => $jilid,
@@ -55,21 +62,35 @@ class PresensiController extends Controller
             'presensi' => ['required', 'array'],
             'presensi.*.santri_id' => ['required', 'exists:santri,id'],
             'presensi.*.status' => ['required', 'in:Hadir,Izin,Sakit,Alpa'],
+            'presensi.*.keterangan' => ['nullable', 'string', 'max:255'],
         ]);
 
         foreach ($validated['presensi'] as $item) {
-            Presensi::updateOrCreate(
-                [
+            $existing = Presensi::where('santri_id', $item['santri_id'])
+                ->whereDate('tanggal', $validated['tanggal'])
+                ->first();
+
+            if ($existing) {
+                $existing->update([
+                    'status' => $item['status'],
+                    'keterangan' => $item['keterangan'] ?? null,
+                ]);
+            } else {
+                Presensi::create([
                     'santri_id' => $item['santri_id'],
                     'tanggal' => $validated['tanggal'],
-                ],
-                [
                     'status' => $item['status'],
-                ]
-            );
+                    'keterangan' => $item['keterangan'] ?? null,
+                ]);
+            }
         }
 
-        return redirect()->route('guru.presensi.index', ['tanggal' => $validated['tanggal']])
+        $redirectParams = ['tanggal' => $validated['tanggal']];
+        if ($request->filled('jilid')) {
+            $redirectParams['jilid'] = $request->input('jilid');
+        }
+
+        return redirect()->route('guru.presensi.index', $redirectParams)
             ->with('success', 'Data presensi berhasil disimpan.');
     }
 
@@ -78,8 +99,8 @@ class PresensiController extends Controller
      */
     public function rekap(Request $request): View
     {
-        $bulan = (int) $request->query('bulan', Carbon::now()->month);
-        $tahun = (int) $request->query('tahun', Carbon::now()->year);
+        $bulan = max(1, min(12, (int) $request->query('bulan', Carbon::now()->month)));
+        $tahun = max(2000, min(2100, (int) $request->query('tahun', Carbon::now()->year)));
         $jilid = $request->query('jilid');
 
         $santriQuery = Santri::with(['presensi' => function ($q) use ($bulan, $tahun): void {

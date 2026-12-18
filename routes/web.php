@@ -12,12 +12,28 @@ use App\Http\Controllers\SuperAdmin\LaporanController as SuperAdminLaporanContro
 use App\Http\Controllers\SuperAdmin\OrangTuaController as SuperAdminOrangTuaController;
 use App\Http\Controllers\SuperAdmin\SantriController as SuperAdminSantriController;
 use App\Http\Controllers\SuperAdmin\SurahController as SuperAdminSurahController;
+use App\Models\Santri;
+use App\Models\Surah;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
-// Redirect root to login
-Route::get('/', function () {
-    return redirect()->route('login');
+// Favicon fallback (emoji masjid SVG)
+Route::get('/favicon.ico', function () {
+    return response()->file(public_path('favicon.svg'), [
+        'Content-Type' => 'image/svg+xml',
+    ]);
 });
+
+// Public Landing Page
+Route::get('/', function () {
+    $stats = [
+        'santri_aktif' => Santri::where('status_aktif', true)->count(),
+        'total_guru' => User::where('role', 'guru')->count(),
+        'total_surah' => Surah::count() ?: 114,
+    ];
+
+    return view('welcome', compact('stats'));
+})->name('home');
 
 // Authentication Routes
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');

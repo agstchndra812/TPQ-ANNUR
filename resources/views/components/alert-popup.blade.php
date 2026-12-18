@@ -21,7 +21,7 @@
             Toast.fire({
                 icon: 'success',
                 title: 'Berhasil!',
-                text: '{{ session('success') }}',
+                text: @json(session('success')),
                 background: '#10b981',
                 color: '#ffffff'
             });
@@ -31,7 +31,7 @@
             Toast.fire({
                 icon: 'error',
                 title: 'Gagal!',
-                text: '{{ session('error') }}',
+                text: @json(session('error')),
                 background: '#ef4444',
                 color: '#ffffff',
                 timer: 4000
@@ -42,7 +42,7 @@
             Toast.fire({
                 icon: 'warning',
                 title: 'Perhatian!',
-                text: '{{ session('warning') }}',
+                text: @json(session('warning')),
                 background: '#f59e0b',
                 color: '#ffffff',
                 timer: 4000
@@ -53,7 +53,7 @@
             Toast.fire({
                 icon: 'info',
                 title: 'Informasi',
-                text: '{{ session('info') }}',
+                text: @json(session('info')),
                 background: '#3b82f6',
                 color: '#ffffff'
             });

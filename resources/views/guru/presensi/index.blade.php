@@ -1,149 +1,217 @@
 @extends('layouts.guru')
 
-@section('title', 'Input Presensi Harian Santri')
+@section('title', 'Input Presensi Harian')
 
 @section('content')
-<div class="space-y-6">
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div class="max-w-4xl mx-auto space-y-4">
+    <!-- Header Ringkas -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-            <h1 class="text-2xl font-bold text-base-content">Input Presensi Harian Santri</h1>
-            <p class="text-xs text-base-content/60">Pencatatan presensi massal seluruh santri per tanggal kehadiran</p>
+            <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-xl sm:text-2xl font-bold text-base-content">Presensi Harian Santri</h1>
+                @if($santriList->isNotEmpty())
+                    @if($sudahDiisi)
+                        <span class="badge badge-success badge-sm text-white font-semibold">Sudah Diisi</span>
+                    @else
+                        <span class="badge badge-ghost badge-sm font-medium">Belum Diisi</span>
+                    @endif
+                @endif
+            </div>
+            <p class="text-xs text-base-content/60 mt-0.5">
+                {{ \Carbon\Carbon::parse($tanggal)->locale('id')->isoFormat('dddd, D MMMM Y') }}
+            </p>
         </div>
-        <a href="{{ route('guru.presensi.rekap') }}" class="btn btn-outline btn-sm text-xs">
-            📊 Lihat Rekapitulasi Presensi
+
+        <a href="{{ route('guru.presensi.rekap') }}" class="btn btn-outline btn-sm text-xs self-start sm:self-auto">
+            Lihat Rekap Bulanan
         </a>
     </div>
 
-    <!-- Date & Filter Selector Bar -->
+    <!-- Filter Otomatis -->
     <div class="card bg-base-100 shadow-sm border border-base-300">
-        <div class="card-body p-4">
-            <form method="GET" action="{{ route('guru.presensi.index') }}" class="flex flex-col sm:flex-row gap-3 items-end">
-                <input type="date" name="tanggal" value="{{ $tanggal }}" class="input input-bordered input-sm w-full sm:w-auto text-xs" />
-                
-                <select name="jilid" class="select select-bordered select-sm w-full sm:w-auto text-xs">
-                    <option value="">-- Semua Jilid / Kelas --</option>
-                    @foreach($daftarJilid as $j)
-                        <option value="{{ $j }}" {{ $selectedJilid === $j ? 'selected' : '' }}>{{ $j }}</option>
-                    @endforeach
-                </select>
-
-                <div class="flex gap-2 w-full sm:w-auto">
-                    <button type="submit" class="btn btn-sm btn-outline btn-primary text-xs flex-1 sm:flex-none">
-                        Cari / Filter
-                    </button>
-                    @if($selectedJilid || $tanggal !== date('Y-m-d'))
-                        <a href="{{ route('guru.presensi.index') }}" class="btn btn-sm btn-ghost text-xs">Reset</a>
-                    @endif
+        <div class="card-body p-3 sm:p-4">
+            <form method="GET" action="{{ route('guru.presensi.index') }}" class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-2 flex-1 min-w-44">
+                    <label for="filter-tanggal" class="text-xs font-semibold text-base-content/70 shrink-0">Tanggal</label>
+                    <input id="filter-tanggal"
+                           type="date"
+                           name="tanggal"
+                           value="{{ $tanggal }}"
+                           onchange="this.form.submit()"
+                           class="input input-bordered input-sm w-full text-xs" />
                 </div>
+
+                <div class="flex items-center gap-2 flex-1 min-w-44">
+                    <label for="filter-jilid" class="text-xs font-semibold text-base-content/70 shrink-0">Kelas</label>
+                    <select id="filter-jilid"
+                            name="jilid"
+                            onchange="this.form.submit()"
+                            class="select select-bordered select-sm w-full text-xs">
+                        <option value="">Semua Jilid / Kelas</option>
+                        @foreach($daftarJilid as $j)
+                            <option value="{{ $j }}" {{ $selectedJilid === $j ? 'selected' : '' }}>{{ $j }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                @if($selectedJilid || $tanggal !== date('Y-m-d'))
+                    <a href="{{ route('guru.presensi.index') }}" class="btn btn-ghost btn-sm text-xs">
+                        Hari Ini
+                    </a>
+                @endif
             </form>
         </div>
     </div>
 
-    <div class="flex items-center gap-2 justify-end">
-        <button type="button" onclick="setSemuaStatus('Hadir')" class="btn btn-xs btn-outline btn-success font-medium">
-            ✓ Set Semua Hadir
-        </button>
-        <button type="button" onclick="setSemuaStatus('Izin')" class="btn btn-xs btn-outline btn-info font-medium">
-            Set Semua Izin
-        </button>
-    </div>
-
-    <!-- Bulk Form Table -->
+    <!-- Form Presensi -->
     <form method="POST" action="{{ route('guru.presensi.store') }}">
         @csrf
         <input type="hidden" name="tanggal" value="{{ $tanggal }}" />
+        @if($selectedJilid)
+            <input type="hidden" name="jilid" value="{{ $selectedJilid }}" />
+        @endif
 
         <div class="card bg-base-100 shadow-sm border border-base-300">
-            <div class="card-body p-0">
-                <div class="overflow-x-auto">
-                    <table class="table table-sm">
-                        <thead class="bg-base-200 text-base-content/70 text-xs">
-                            <tr>
-                                <th class="w-12 text-center">No</th>
-                                <th>NIS</th>
-                                <th>Nama Santri</th>
-                                <th>Jilid</th>
-                                <th class="text-center w-64">Status Kehadiran</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse($santriList as $index => $santri)
-                                @php
-                                    $presensi = $existingPresensi->get($santri->id);
-                                    $currentStatus = $presensi ? $presensi->status : 'Hadir';
-                                @endphp
-                                <tr class="hover">
-                                    <td class="text-center text-xs text-base-content/60">{{ $index + 1 }}</td>
-                                    <td class="font-mono text-xs font-bold text-emerald-800">{{ $santri->nis }}</td>
-                                    <td>
-                                        <div class="font-bold text-xs">{{ $santri->nama_lengkap }}</div>
-                                    </td>
-                                    <td>
-                                        <span class="badge badge-xs badge-ghost font-medium">{{ $santri->jilid_kelas }}</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <input type="hidden" name="presensi[{{ $loop->index }}][santri_id]" value="{{ $santri->id }}" />
-                                        <div class="join">
-                                            <input class="join-item btn btn-xs status-radio {{ $currentStatus === 'Hadir' ? 'btn-success text-white' : 'btn-outline' }}"
-                                                   type="radio"
-                                                   name="presensi[{{ $loop->index }}][status]"
-                                                   value="Hadir"
-                                                   aria-label="Hadir"
-                                                   {{ $currentStatus === 'Hadir' ? 'checked' : '' }} />
-                                            <input class="join-item btn btn-xs status-radio {{ $currentStatus === 'Izin' ? 'btn-info text-white' : 'btn-outline' }}"
-                                                   type="radio"
-                                                   name="presensi[{{ $loop->index }}][status]"
-                                                   value="Izin"
-                                                   aria-label="Izin"
-                                                   {{ $currentStatus === 'Izin' ? 'checked' : '' }} />
-                                            <input class="join-item btn btn-xs status-radio {{ $currentStatus === 'Sakit' ? 'btn-warning text-white' : 'btn-outline' }}"
-                                                   type="radio"
-                                                   name="presensi[{{ $loop->index }}][status]"
-                                                   value="Sakit"
-                                                   aria-label="Sakit"
-                                                   {{ $currentStatus === 'Sakit' ? 'checked' : '' }} />
-                                            <input class="join-item btn btn-xs status-radio {{ $currentStatus === 'Alpa' ? 'btn-error text-white' : 'btn-outline' }}"
-                                                   type="radio"
-                                                   name="presensi[{{ $loop->index }}][status]"
-                                                   value="Alpa"
-                                                   aria-label="Alpa"
-                                                   {{ $currentStatus === 'Alpa' ? 'checked' : '' }} />
-                                        </div>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="5" class="text-center py-8 text-base-content/50 text-xs">
-                                        Tidak ada data santri aktif untuk dipresensi.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-
-                @if($santriList->isNotEmpty())
-                    <div class="p-4 bg-base-100 border-t border-base-200 flex justify-between items-center">
-                        <span class="text-xs text-base-content/60">
-                            Total: <b>{{ $santriList->count() }}</b> santri aktif
-                        </span>
-                        <button type="submit" class="btn btn-primary bg-emerald-600 hover:bg-emerald-700 text-white font-bold btn-sm text-xs shadow-md">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                            Simpan Presensi Tanggal {{ \Carbon\Carbon::parse($tanggal)->format('d/m/Y') }}
-                        </button>
+            <!-- Bar Ringkasan & Aksi Cepat -->
+            @if($santriList->isNotEmpty())
+                <div class="px-4 py-3 border-b border-base-200 flex flex-wrap items-center justify-between gap-2 bg-base-50">
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                        <span class="badge badge-sm badge-success text-white font-semibold">Hadir: <span id="count-Hadir" class="ml-1">0</span></span>
+                        <span class="badge badge-sm badge-info text-white font-semibold">Izin: <span id="count-Izin" class="ml-1">0</span></span>
+                        <span class="badge badge-sm badge-warning text-white font-semibold">Sakit: <span id="count-Sakit" class="ml-1">0</span></span>
+                        <span class="badge badge-sm badge-error text-white font-semibold">Alpa: <span id="count-Alpa" class="ml-1">0</span></span>
                     </div>
-                @endif
+
+                    <button type="button" onclick="setSemuaHadir()" class="btn btn-xs btn-outline btn-success font-semibold">
+                        ✓ Tandai Semua Hadir
+                    </button>
+                </div>
+            @endif
+
+            <!-- Daftar Santri -->
+            <div class="divide-y divide-base-200">
+                @forelse($santriList as $index => $santri)
+                    @php
+                        $presensi = $existingPresensi->get($santri->id);
+                        $currentStatus = old("presensi.{$loop->index}.status", $presensi ? $presensi->status : 'Hadir');
+                        $currentKeterangan = old("presensi.{$loop->index}.keterangan", $presensi ? $presensi->keterangan : '');
+                    @endphp
+                    <div class="p-3 sm:px-4 sm:py-3 hover:bg-base-200/40 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <input type="hidden" name="presensi[{{ $loop->index }}][santri_id]" value="{{ $santri->id }}" />
+
+                        <!-- Identitas Ringkas Santri -->
+                        <div class="flex items-center gap-3 min-w-0 flex-1">
+                            <span class="text-xs font-mono text-base-content/50 w-5 text-right shrink-0">{{ $index + 1 }}.</span>
+                            <div class="min-w-0">
+                                <div class="font-bold text-sm text-base-content truncate">{{ $santri->nama_lengkap }}</div>
+                                <div class="text-[11px] text-base-content/60 flex items-center gap-1.5">
+                                    <span>{{ $santri->jilid_kelas }}</span>
+                                    <span>•</span>
+                                    <span class="font-mono">{{ $santri->nis }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pilihan Status & Catatan -->
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 shrink-0">
+                            <div class="join">
+                                <input class="join-item btn btn-sm status-radio {{ $currentStatus === 'Hadir' ? 'btn-success text-white' : 'btn-outline' }}"
+                                       type="radio"
+                                       name="presensi[{{ $loop->index }}][status]"
+                                       value="Hadir"
+                                       aria-label="Hadir"
+                                       {{ $currentStatus === 'Hadir' ? 'checked' : '' }} />
+                                <input class="join-item btn btn-sm status-radio {{ $currentStatus === 'Izin' ? 'btn-info text-white' : 'btn-outline' }}"
+                                       type="radio"
+                                       name="presensi[{{ $loop->index }}][status]"
+                                       value="Izin"
+                                       aria-label="Izin"
+                                       {{ $currentStatus === 'Izin' ? 'checked' : '' }} />
+                                <input class="join-item btn btn-sm status-radio {{ $currentStatus === 'Sakit' ? 'btn-warning text-white' : 'btn-outline' }}"
+                                       type="radio"
+                                       name="presensi[{{ $loop->index }}][status]"
+                                       value="Sakit"
+                                       aria-label="Sakit"
+                                       {{ $currentStatus === 'Sakit' ? 'checked' : '' }} />
+                                <input class="join-item btn btn-sm status-radio {{ $currentStatus === 'Alpa' ? 'btn-error text-white' : 'btn-outline' }}"
+                                       type="radio"
+                                       name="presensi[{{ $loop->index }}][status]"
+                                       value="Alpa"
+                                       aria-label="Alpa"
+                                       {{ $currentStatus === 'Alpa' ? 'checked' : '' }} />
+                            </div>
+
+                            <input type="text"
+                                   name="presensi[{{ $loop->index }}][keterangan]"
+                                   value="{{ $currentKeterangan }}"
+                                   placeholder="Catatan (opsional)"
+                                   class="input input-bordered input-sm w-full sm:w-44 text-xs" />
+                        </div>
+                    </div>
+                @empty
+                    <div class="text-center py-10 text-base-content/50 text-sm">
+                        Tidak ada santri aktif pada filter yang dipilih.
+                    </div>
+                @endforelse
             </div>
+
+            <!-- Tombol Simpan -->
+            @if($santriList->isNotEmpty())
+                <div class="p-4 bg-base-100 border-t border-base-200 flex flex-col sm:flex-row justify-between items-center gap-3">
+                    <span class="text-xs text-base-content/60">
+                        Total <b>{{ $santriList->count() }}</b> santri aktif
+                    </span>
+                    <button type="submit" class="btn btn-primary bg-emerald-600 hover:bg-emerald-700 border-none text-white font-bold btn-sm sm:btn-md w-full sm:w-auto shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        Simpan Presensi
+                    </button>
+                </div>
+            @endif
         </div>
     </form>
 </div>
 
 <script>
-    function setSemuaStatus(targetStatus) {
-        document.querySelectorAll('input[type="radio"][value="' + targetStatus + '"]').forEach(radio => {
-            radio.checked = true;
+    const statusColorMap = {
+        Hadir: 'btn-success',
+        Izin: 'btn-info',
+        Sakit: 'btn-warning',
+        Alpa: 'btn-error',
+    };
+
+    function syncPresensiUI() {
+        const counts = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 };
+
+        document.querySelectorAll('.status-radio').forEach(radio => {
+            Object.values(statusColorMap).forEach(cls => radio.classList.remove(cls));
+            radio.classList.remove('text-white', 'btn-outline');
+
+            if (radio.checked) {
+                radio.classList.add(statusColorMap[radio.value], 'text-white');
+                counts[radio.value]++;
+            } else {
+                radio.classList.add('btn-outline');
+            }
+        });
+
+        Object.entries(counts).forEach(([status, total]) => {
+            const el = document.getElementById('count-' + status);
+            if (el) el.textContent = total;
         });
     }
+
+    function setSemuaHadir() {
+        document.querySelectorAll('input[type="radio"][value="Hadir"]').forEach(radio => {
+            radio.checked = true;
+        });
+        syncPresensiUI();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.status-radio').forEach(radio => {
+            radio.addEventListener('change', syncPresensiUI);
+        });
+        syncPresensiUI();
+    });
 </script>
 @endsection

@@ -44,7 +44,7 @@
                     <button type="submit" class="btn btn-sm btn-outline btn-primary text-xs flex-1 sm:flex-none">
                         Cari / Filter
                     </button>
-                    @if($selectedJilid)
+                    @if($selectedJilid || $bulan != date('n') || $tahun != date('Y'))
                         <a href="{{ route('guru.presensi.rekap') }}" class="btn btn-sm btn-ghost text-xs">Reset</a>
                     @endif
                 </div>

@@ -70,16 +70,7 @@ class SetoranHafalanController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'santri_id' => ['required', 'exists:santri,id'],
-            'surah_id' => ['required', 'exists:surah,id'],
-            'jenis' => ['required', Rule::in(['ziyadah', 'murajaah'])],
-            'ayat_mulai' => ['nullable', 'integer', 'min:1'],
-            'ayat_selesai' => ['nullable', 'integer', 'min:1'],
-            'tanggal_setoran' => ['required', 'date'],
-            'nilai' => ['required', Rule::in(['Mumtaz', 'Jayyid', 'Mengulang'])],
-            'catatan' => ['nullable', 'string', 'max:500'],
-        ]);
+        $validated = $this->validateSetoran($request);
 
         SetoranHafalan::create($validated);
 
@@ -92,7 +83,10 @@ class SetoranHafalanController extends Controller
      */
     public function edit(SetoranHafalan $setoran): View
     {
-        $santriList = Santri::where('status_aktif', true)->orderBy('nama_lengkap')->get();
+        $santriList = Santri::where('status_aktif', true)
+            ->orWhere('id', $setoran->santri_id)
+            ->orderBy('nama_lengkap')
+            ->get();
         $surahList = Surah::orderBy('nomor_surah')->get();
 
         $setoran->load(['santri', 'surah']);
@@ -109,21 +103,40 @@ class SetoranHafalanController extends Controller
      */
     public function update(Request $request, SetoranHafalan $setoran): RedirectResponse
     {
-        $validated = $request->validate([
-            'santri_id' => ['required', 'exists:santri,id'],
-            'surah_id' => ['required', 'exists:surah,id'],
-            'jenis' => ['required', Rule::in(['ziyadah', 'murajaah'])],
-            'ayat_mulai' => ['nullable', 'integer', 'min:1'],
-            'ayat_selesai' => ['nullable', 'integer', 'min:1'],
-            'tanggal_setoran' => ['required', 'date'],
-            'nilai' => ['required', Rule::in(['Mumtaz', 'Jayyid', 'Mengulang'])],
-            'catatan' => ['nullable', 'string', 'max:500'],
-        ]);
+        $validated = $this->validateSetoran($request);
 
         $setoran->update($validated);
 
         return redirect()->route('guru.setoran.index')
             ->with('success', 'Data setoran hafalan berhasil diperbarui.');
+    }
+
+    /**
+     * Validate setoran hafalan payload including surah ayat boundaries.
+     *
+     * @return array<string, mixed>
+     */
+    private function validateSetoran(Request $request): array
+    {
+        $surah = Surah::find($request->input('surah_id'));
+        $maxAyatRule = $surah ? ['max:'.$surah->jumlah_ayat] : [];
+
+        return $request->validate([
+            'santri_id' => ['required', 'exists:santri,id'],
+            'surah_id' => ['required', 'exists:surah,id'],
+            'jenis' => ['required', Rule::in(['ziyadah', 'murajaah'])],
+            'ayat_mulai' => ['required', 'integer', 'min:1', ...$maxAyatRule],
+            'ayat_selesai' => ['required', 'integer', 'min:1', 'gte:ayat_mulai', ...$maxAyatRule],
+            'tanggal_setoran' => ['required', 'date'],
+            'nilai' => ['required', Rule::in(['Mumtaz', 'Jayyid', 'Mengulang'])],
+            'catatan' => ['nullable', 'string', 'max:500'],
+        ], [
+            'ayat_mulai.required' => 'Ayat mulai wajib diisi.',
+            'ayat_mulai.max' => 'Ayat mulai melebihi jumlah ayat surah yang dipilih.',
+            'ayat_selesai.required' => 'Ayat selesai wajib diisi.',
+            'ayat_selesai.gte' => 'Ayat selesai tidak boleh kurang dari ayat mulai.',
+            'ayat_selesai.max' => 'Ayat selesai melebihi jumlah ayat surah yang dipilih.',
+        ]);
     }
 
     /**

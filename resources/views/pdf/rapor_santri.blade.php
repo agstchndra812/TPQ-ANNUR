@@ -144,7 +144,7 @@
             <td class="header-title">
                 <h2>TPQ ANNUR BOGOR</h2>
                 <h3>TAMAN PENDIDIKAN AL-QUR'AN ANNUR</h3>
-                <p>Jl. Sukasari No. 10, Bogor Timur, Kota Bogor, Jawa Barat 16142 | Telp/WA: 0812-3456-7890</p>
+                <p>Ciapus, Kec. Tamansari, Kab. Bogor, Jawa Barat 16610 | Telp/WA: 0812-0000-0000</p>
                 <p>Izin Operasional Kemenag: Kd.10.02/4/PP.00.8/042/2021</p>
             </td>
         </tr>
