@@ -46,7 +46,7 @@
     </header>
 
     <!-- Main Container -->
-    <main class="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 pb-16">
+    <main class="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 pb-16 min-w-0">
         @yield('content')
     </main>
 

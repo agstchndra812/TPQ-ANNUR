@@ -18,7 +18,7 @@
     <!-- Filter Card -->
     <div class="card bg-base-100 shadow-sm border border-base-300">
         <div class="card-body p-4">
-            <form method="GET" action="{{ route('guru.presensi.rekap') }}" class="flex flex-col sm:flex-row gap-3 items-end">
+            <form method="GET" action="{{ route('guru.presensi.rekap') }}" class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
                 <select name="bulan" class="select select-bordered select-sm w-full sm:w-auto text-xs">
                     @for($m = 1; $m <= 12; $m++)
                         <option value="{{ $m }}" {{ $bulan == $m ? 'selected' : '' }}>

@@ -26,7 +26,7 @@
                     <label class="label py-1">
                         <span class="label-text font-semibold text-xs">Nama Lengkap Wali Santri <span class="text-error">*</span></span>
                     </label>
-                    <input type="text" name="name" value="{{ old('name', $orangTua->user->name) }}" required placeholder="Nama lengkap orang tua / wali" class="input input-bordered input-sm text-xs @error('name') input-error @enderror" />
+                    <input type="text" name="name" value="{{ old('name', $orangTua->user->name) }}" required placeholder="Nama lengkap orang tua / wali" class="input input-bordered input-sm w-full text-xs @error('name') input-error @enderror" />
                     @error('name')
                         <span class="text-error text-[11px] mt-1">{{ $message }}</span>
                     @enderror
@@ -37,7 +37,7 @@
                         <label class="label py-1">
                             <span class="label-text font-semibold text-xs">Email <span class="text-error">*</span></span>
                         </label>
-                        <input type="email" name="email" value="{{ old('email', $orangTua->user->email) }}" required placeholder="email@example.com" class="input input-bordered input-sm text-xs @error('email') input-error @enderror" />
+                        <input type="email" name="email" value="{{ old('email', $orangTua->user->email) }}" required placeholder="email@example.com" class="input input-bordered input-sm w-full text-xs @error('email') input-error @enderror" />
                         @error('email')
                             <span class="text-error text-[11px] mt-1">{{ $message }}</span>
                         @enderror
@@ -48,9 +48,9 @@
 
                     <div class="form-control">
                         <label class="label py-1">
-                            <span class="label-text font-semibold text-xs">Password Baru</span>
+                            <span class="label-text font-semibold text-xs">Kata Sandi Baru</span>
                         </label>
-                        <input type="password" name="password" placeholder="Kosongkan jika tidak diubah" class="input input-bordered input-sm text-xs @error('password') input-error @enderror" />
+                        <input type="password" name="password" placeholder="Kosongkan jika tidak diubah" class="input input-bordered input-sm w-full text-xs @error('password') input-error @enderror" />
                         @error('password')
                             <span class="text-error text-[11px] mt-1">{{ $message }}</span>
                         @enderror
@@ -67,7 +67,7 @@
                         <label class="label py-1">
                             <span class="label-text font-semibold text-xs">Nomor HP / WhatsApp</span>
                         </label>
-                        <input type="text" name="no_hp" value="{{ old('no_hp', $orangTua->no_hp) }}" placeholder="Contoh: 081234567890" class="input input-bordered input-sm text-xs @error('no_hp') input-error @enderror" />
+                        <input type="text" name="no_hp" value="{{ old('no_hp', $orangTua->no_hp) }}" placeholder="Contoh: 081234567890" class="input input-bordered input-sm w-full text-xs @error('no_hp') input-error @enderror" />
                         @error('no_hp')
                             <span class="text-error text-[11px] mt-1">{{ $message }}</span>
                         @enderror
@@ -78,15 +78,15 @@
                     <label class="label py-1">
                         <span class="label-text font-semibold text-xs">Alamat Lengkap</span>
                     </label>
-                    <textarea name="alamat" rows="3" placeholder="Alamat rumah orang tua" class="textarea textarea-bordered textarea-sm text-xs @error('alamat') textarea-error @enderror">{{ old('alamat', $orangTua->alamat) }}</textarea>
+                    <textarea name="alamat" rows="3" placeholder="Alamat rumah orang tua" class="textarea textarea-bordered textarea-sm w-full text-xs @error('alamat') textarea-error @enderror">{{ old('alamat', $orangTua->alamat) }}</textarea>
                     @error('alamat')
                         <span class="text-error text-[11px] mt-1">{{ $message }}</span>
                     @enderror
                 </div>
 
-                <div class="flex justify-end gap-2 pt-4 border-t border-base-200">
-                    <a href="{{ route('superadmin.orang_tua.index') }}" class="btn btn-ghost btn-sm text-xs">Batal</a>
-                    <button type="submit" class="btn btn-primary bg-emerald-600 hover:bg-emerald-700 text-white btn-sm text-xs font-bold">
+                <div class="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-4 border-t border-[#E2DFD7]">
+                    <a href="{{ route('superadmin.orang_tua.index') }}" class="btn btn-ghost btn-sm text-xs w-full sm:w-auto">Batal</a>
+                    <button type="submit" class="btn btn-primary btn-sm rounded-lg text-xs font-semibold w-full sm:w-auto">
                         Perbarui Data Wali Santri
                     </button>
                 </div>

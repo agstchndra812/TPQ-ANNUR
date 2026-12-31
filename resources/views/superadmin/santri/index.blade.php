@@ -19,7 +19,7 @@
     <!-- Filter Card -->
     <div class="card bg-base-100 shadow-sm border border-base-300">
         <div class="card-body p-4">
-            <form method="GET" action="{{ route('superadmin.santri.index') }}" class="flex flex-col sm:flex-row gap-3 items-end">
+            <form method="GET" action="{{ route('superadmin.santri.index') }}" class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
                 <input type="text" name="search" value="{{ $search }}" placeholder="Cari NIS atau Nama..." class="input input-bordered input-sm w-full sm:flex-1 text-xs" />
                 
                 <select name="jilid" class="select select-bordered select-sm w-full sm:w-auto text-xs">

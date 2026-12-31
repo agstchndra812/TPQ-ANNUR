@@ -29,7 +29,7 @@
         <!-- Kartu 1: Presensi Hari Ini -->
         <div class="tpq-card p-5 flex flex-col justify-between">
             <div>
-                <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
                     <h2 class="text-base font-bold text-[#1C1917]">Presensi Hari Ini</h2>
                     @if($presensiSudahDisimpan)
                         <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#EBF2ED] text-[#1E402B] border border-[#C2D6C8] tabular-nums">

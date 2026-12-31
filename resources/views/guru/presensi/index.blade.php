@@ -39,9 +39,9 @@
     <!-- Filter Otomatis -->
     <div class="card bg-base-100 shadow-sm border border-base-300">
         <div class="card-body p-3 sm:p-4">
-            <form method="GET" action="{{ route('guru.presensi.index') }}" class="flex flex-wrap items-center gap-3">
-                <div class="flex items-center gap-2 flex-1 min-w-44">
-                    <label for="filter-tanggal" class="text-xs font-semibold text-base-content/70 shrink-0">Tanggal</label>
+            <form method="GET" action="{{ route('guru.presensi.index') }}" class="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-3">
+                <div class="flex items-center gap-2 sm:flex-1 sm:min-w-44">
+                    <label for="filter-tanggal" class="text-xs font-semibold text-base-content/70 w-14 sm:w-auto shrink-0">Tanggal</label>
                     <input id="filter-tanggal"
                            type="date"
                            name="tanggal"
@@ -50,8 +50,8 @@
                            class="input input-bordered input-sm w-full text-xs" />
                 </div>
 
-                <div class="flex items-center gap-2 flex-1 min-w-44">
-                    <label for="filter-jilid" class="text-xs font-semibold text-base-content/70 shrink-0">Kelas</label>
+                <div class="flex items-center gap-2 sm:flex-1 sm:min-w-44">
+                    <label for="filter-jilid" class="text-xs font-semibold text-base-content/70 w-14 sm:w-auto shrink-0">Kelas</label>
                     <select id="filter-jilid"
                             name="jilid"
                             onchange="this.form.submit()"
@@ -64,7 +64,7 @@
                 </div>
 
                 @if($selectedJilid || $tanggal !== date('Y-m-d'))
-                    <a href="{{ route('guru.presensi.index') }}" class="btn btn-ghost btn-sm text-xs">
+                    <a href="{{ route('guru.presensi.index') }}" class="btn btn-ghost btn-sm text-xs w-full sm:w-auto">
                         Hari Ini
                     </a>
                 @endif
@@ -122,27 +122,27 @@
                         </div>
 
                         <!-- Pilihan Status & Catatan -->
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 shrink-0">
-                            <div class="join">
-                                <input class="join-item btn btn-sm status-radio {{ $currentStatus === 'Hadir' ? 'btn-success text-white' : 'btn-outline' }}"
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 w-full md:w-auto shrink-0">
+                            <div class="join grid grid-cols-4 sm:inline-flex w-full sm:w-auto">
+                                <input class="join-item btn btn-sm px-1.5 sm:px-3 text-xs status-radio {{ $currentStatus === 'Hadir' ? 'btn-success text-white' : 'btn-outline' }}"
                                        type="radio"
                                        name="presensi[{{ $loop->index }}][status]"
                                        value="Hadir"
                                        aria-label="Hadir"
                                        {{ $currentStatus === 'Hadir' ? 'checked' : '' }} />
-                                <input class="join-item btn btn-sm status-radio {{ $currentStatus === 'Izin' ? 'btn-info text-white' : 'btn-outline' }}"
+                                <input class="join-item btn btn-sm px-1.5 sm:px-3 text-xs status-radio {{ $currentStatus === 'Izin' ? 'btn-info text-white' : 'btn-outline' }}"
                                        type="radio"
                                        name="presensi[{{ $loop->index }}][status]"
                                        value="Izin"
                                        aria-label="Izin"
                                        {{ $currentStatus === 'Izin' ? 'checked' : '' }} />
-                                <input class="join-item btn btn-sm status-radio {{ $currentStatus === 'Sakit' ? 'btn-warning text-white' : 'btn-outline' }}"
+                                <input class="join-item btn btn-sm px-1.5 sm:px-3 text-xs status-radio {{ $currentStatus === 'Sakit' ? 'btn-warning text-white' : 'btn-outline' }}"
                                        type="radio"
                                        name="presensi[{{ $loop->index }}][status]"
                                        value="Sakit"
                                        aria-label="Sakit"
                                        {{ $currentStatus === 'Sakit' ? 'checked' : '' }} />
-                                <input class="join-item btn btn-sm status-radio {{ $currentStatus === 'Alpa' ? 'btn-error text-white' : 'btn-outline' }}"
+                                <input class="join-item btn btn-sm px-1.5 sm:px-3 text-xs status-radio {{ $currentStatus === 'Alpa' ? 'btn-error text-white' : 'btn-outline' }}"
                                        type="radio"
                                        name="presensi[{{ $loop->index }}][status]"
                                        value="Alpa"

@@ -126,14 +126,14 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-4 gap-3 items-end h-36 pt-4">
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 items-end h-36 pt-4">
                 @foreach($trenKehadiran as $week)
-                    <div class="flex flex-col items-center justify-end h-full gap-1.5">
-                        <span class="text-xs font-semibold text-[#1C1917] tabular-nums">{{ $week['percent'] }}%</span>
+                    <div class="flex flex-col items-center justify-end h-full gap-1.5 min-w-0">
+                        <span class="text-[11px] sm:text-xs font-semibold text-[#1C1917] tabular-nums">{{ $week['percent'] }}%</span>
                         <div class="w-full max-w-12 bg-[#F3F1EC] rounded-md h-24 flex items-end overflow-hidden border border-[#E2DFD7]">
                             <div class="w-full bg-[#2D5A3D] rounded-t-sm transition-all" style="height: {{ max(4, $week['percent']) }}%"></div>
                         </div>
-                        <span class="text-[11px] text-[#78716C] tabular-nums">{{ $week['label'] }}</span>
+                        <span class="text-[10px] sm:text-[11px] text-[#78716C] tabular-nums text-center leading-tight">{{ $week['label'] }}</span>
                     </div>
                 @endforeach
             </div>
@@ -167,35 +167,35 @@
     </div>
 
     <!-- Ringkasan Master Data (Sekunder) -->
-    <div class="tpq-card p-4">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2DFD7]">
-            <a href="{{ route('superadmin.santri.index') }}" class="flex items-center justify-between px-2 py-1 hover:bg-[#FAF9F6] rounded-md transition-colors">
-                <div>
+    <div class="tpq-card p-3 sm:p-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 sm:divide-x divide-[#E2DFD7]">
+            <a href="{{ route('superadmin.santri.index') }}" class="flex items-center justify-between gap-2 p-2.5 sm:p-1 sm:px-2 border border-[#E2DFD7] sm:border-0 hover:bg-[#FAF9F6] rounded-lg transition-colors">
+                <div class="min-w-0">
                     <div class="text-[11px] font-medium text-[#78716C]">Santri Aktif</div>
-                    <div class="text-lg font-bold text-[#1C1917] tabular-nums">{{ $stats['santri_aktif'] }} <span class="text-xs font-normal text-[#78716C]">/ {{ $stats['total_santri'] }}</span></div>
+                    <div class="text-base sm:text-lg font-bold text-[#1C1917] tabular-nums">{{ $stats['santri_aktif'] }} <span class="text-xs font-normal text-[#78716C]">/ {{ $stats['total_santri'] }}</span></div>
                 </div>
-                <span class="text-xs text-[#2D5A3D] font-semibold">Kelola →</span>
+                <span class="text-xs text-[#2D5A3D] font-semibold shrink-0">→</span>
             </a>
-            <a href="{{ route('superadmin.guru.index') }}" class="flex items-center justify-between px-2 py-1 sm:pl-4 hover:bg-[#FAF9F6] rounded-md transition-colors">
-                <div>
+            <a href="{{ route('superadmin.guru.index') }}" class="flex items-center justify-between gap-2 p-2.5 sm:p-1 sm:pl-4 border border-[#E2DFD7] sm:border-0 hover:bg-[#FAF9F6] rounded-lg transition-colors">
+                <div class="min-w-0">
                     <div class="text-[11px] font-medium text-[#78716C]">Data Guru</div>
-                    <div class="text-lg font-bold text-[#1C1917] tabular-nums">{{ $stats['total_guru'] }}</div>
+                    <div class="text-base sm:text-lg font-bold text-[#1C1917] tabular-nums">{{ $stats['total_guru'] }}</div>
                 </div>
-                <span class="text-xs text-[#2D5A3D] font-semibold">Kelola →</span>
+                <span class="text-xs text-[#2D5A3D] font-semibold shrink-0">→</span>
             </a>
-            <a href="{{ route('superadmin.orang_tua.index') }}" class="flex items-center justify-between px-2 py-1 sm:pl-4 hover:bg-[#FAF9F6] rounded-md transition-colors">
-                <div>
+            <a href="{{ route('superadmin.orang_tua.index') }}" class="flex items-center justify-between gap-2 p-2.5 sm:p-1 sm:pl-4 border border-[#E2DFD7] sm:border-0 hover:bg-[#FAF9F6] rounded-lg transition-colors">
+                <div class="min-w-0">
                     <div class="text-[11px] font-medium text-[#78716C]">Data Wali Santri</div>
-                    <div class="text-lg font-bold text-[#1C1917] tabular-nums">{{ $stats['total_orang_tua'] }}</div>
+                    <div class="text-base sm:text-lg font-bold text-[#1C1917] tabular-nums">{{ $stats['total_orang_tua'] }}</div>
                 </div>
-                <span class="text-xs text-[#2D5A3D] font-semibold">Kelola →</span>
+                <span class="text-xs text-[#2D5A3D] font-semibold shrink-0">→</span>
             </a>
-            <a href="{{ route('superadmin.surah.index') }}" class="flex items-center justify-between px-2 py-1 sm:pl-4 hover:bg-[#FAF9F6] rounded-md transition-colors">
-                <div>
+            <a href="{{ route('superadmin.surah.index') }}" class="flex items-center justify-between gap-2 p-2.5 sm:p-1 sm:pl-4 border border-[#E2DFD7] sm:border-0 hover:bg-[#FAF9F6] rounded-lg transition-colors">
+                <div class="min-w-0">
                     <div class="text-[11px] font-medium text-[#78716C]">Referensi Surah</div>
-                    <div class="text-lg font-bold text-[#1C1917] tabular-nums">{{ $stats['total_surah'] }}</div>
+                    <div class="text-base sm:text-lg font-bold text-[#1C1917] tabular-nums">{{ $stats['total_surah'] }}</div>
                 </div>
-                <span class="text-xs text-[#2D5A3D] font-semibold">Lihat →</span>
+                <span class="text-xs text-[#2D5A3D] font-semibold shrink-0">→</span>
             </a>
         </div>
     </div>

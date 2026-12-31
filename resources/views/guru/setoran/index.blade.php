@@ -18,7 +18,7 @@
 
     <!-- Filter Card -->
     <div class="tpq-card p-4">
-        <form method="GET" action="{{ route('guru.setoran.index') }}" class="flex flex-col sm:flex-row gap-3 items-end">
+        <form method="GET" action="{{ route('guru.setoran.index') }}" class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
             <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama santri..." class="input input-bordered input-sm w-full sm:flex-1 text-xs" />
             
             <select name="santri_id" class="select select-bordered select-sm w-full sm:w-auto text-xs">

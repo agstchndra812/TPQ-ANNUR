@@ -8,15 +8,15 @@
     @if($santriList->count() > 1)
         <div class="tpq-card p-3 sm:p-4">
             <span class="text-[11px] font-semibold text-[#78716C] uppercase tracking-wider mb-2 block">Pilih Ananda</span>
-            <div class="inline-flex flex-wrap gap-1.5 p-1 bg-[#F3F1EC] rounded-lg border border-[#E2DFD7] w-full sm:w-auto">
+            <div class="flex flex-col sm:inline-flex sm:flex-row flex-wrap gap-1.5 p-1 bg-[#F3F1EC] rounded-lg border border-[#E2DFD7] w-full sm:w-auto">
                 @foreach($santriList as $child)
                     @php
                         $isActive = $activeSantri && $activeSantri->id === $child->id;
                     @endphp
                     <a href="{{ route('parent.dashboard', ['santri_id' => $child->id]) }}"
-                       class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors flex items-center gap-2 {{ $isActive ? 'bg-white text-[#1E402B] border border-[#E2DFD7] shadow-xs' : 'text-[#57534E] hover:text-[#1C1917]' }}">
-                        <span>{{ $child->nama_lengkap }}</span>
-                        <span class="px-1.5 py-0.5 rounded text-[10px] font-medium {{ $isActive ? 'bg-[#EBF2ED] text-[#1E402B]' : 'bg-[#E2DFD7]/60 text-[#57534E]' }}">
+                       class="px-3 py-2 sm:py-1.5 rounded-md text-xs font-semibold transition-colors flex items-center justify-between sm:justify-start gap-2 {{ $isActive ? 'bg-white text-[#1E402B] border border-[#E2DFD7] shadow-xs' : 'text-[#57534E] hover:text-[#1C1917]' }}">
+                        <span class="truncate">{{ $child->nama_lengkap }}</span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-medium shrink-0 {{ $isActive ? 'bg-[#EBF2ED] text-[#1E402B]' : 'bg-[#E2DFD7]/60 text-[#57534E]' }}">
                             {{ $child->jilid_kelas }}
                         </span>
                     </a>
@@ -37,11 +37,11 @@
         <!-- Profil Santri & Tombol Rapor PDF -->
         <div class="tpq-card p-5 sm:p-6">
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-3 sm:gap-4 min-w-0 w-full sm:w-auto">
                     <div class="w-12 h-12 rounded-xl bg-[#2D5A3D] flex items-center justify-center text-lg font-bold text-white shrink-0 select-none">
                         {{ strtoupper(mb_substr($activeSantri->nama_lengkap, 0, 1)) }}
                     </div>
-                    <div>
+                    <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
                             <h1 class="text-lg sm:text-xl font-bold text-[#1C1917]">{{ $activeSantri->nama_lengkap }}</h1>
                             <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#F3F1EC] text-[#57534E] border border-[#D6D2C9]">

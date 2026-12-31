@@ -19,9 +19,8 @@
             <form method="POST" action="{{ route('superadmin.orang_tua.store') }}" class="space-y-4">
                 @csrf
 
-                <div class="alert alert-info text-xs">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-current shrink-0 w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    <span>Sistem akan membuat akun login yang dapat digunakan orang tua untuk melihat perkembangan santri.</span>
+                <div class="p-3 rounded-lg bg-[#F3F1EC] border border-[#E2DFD7] text-xs text-[#57534E]">
+                    Sistem akan membuat akun login yang dapat digunakan wali santri untuk memantau perkembangan anak.
                 </div>
 
                 <div class="divider text-xs font-bold text-base-content/70">DATA AKUN LOGIN</div>
@@ -30,7 +29,7 @@
                     <label class="label py-1">
                         <span class="label-text font-semibold text-xs">Nama Lengkap Wali Santri <span class="text-error">*</span></span>
                     </label>
-                    <input type="text" name="name" value="{{ old('name') }}" required placeholder="Nama lengkap orang tua / wali" class="input input-bordered input-sm text-xs @error('name') input-error @enderror" />
+                    <input type="text" name="name" value="{{ old('name') }}" required placeholder="Nama lengkap orang tua / wali" class="input input-bordered input-sm w-full text-xs @error('name') input-error @enderror" />
                     @error('name')
                         <span class="text-error text-[11px] mt-1">{{ $message }}</span>
                     @enderror
@@ -41,7 +40,7 @@
                         <label class="label py-1">
                             <span class="label-text font-semibold text-xs">Email <span class="text-error">*</span></span>
                         </label>
-                        <input type="email" name="email" value="{{ old('email') }}" required placeholder="email@example.com" class="input input-bordered input-sm text-xs @error('email') input-error @enderror" />
+                        <input type="email" name="email" value="{{ old('email') }}" required placeholder="email@example.com" class="input input-bordered input-sm w-full text-xs @error('email') input-error @enderror" />
                         @error('email')
                             <span class="text-error text-[11px] mt-1">{{ $message }}</span>
                         @enderror
@@ -52,9 +51,9 @@
 
                     <div class="form-control">
                         <label class="label py-1">
-                            <span class="label-text font-semibold text-xs">Password <span class="text-error">*</span></span>
+                            <span class="label-text font-semibold text-xs">Kata Sandi <span class="text-error">*</span></span>
                         </label>
-                        <input type="password" name="password" required placeholder="Minimal 6 karakter" class="input input-bordered input-sm text-xs @error('password') input-error @enderror" />
+                        <input type="password" name="password" required placeholder="Minimal 6 karakter" class="input input-bordered input-sm w-full text-xs @error('password') input-error @enderror" />
                         @error('password')
                             <span class="text-error text-[11px] mt-1">{{ $message }}</span>
                         @enderror
@@ -68,7 +67,7 @@
                         <label class="label py-1">
                             <span class="label-text font-semibold text-xs">Nomor HP / WhatsApp</span>
                         </label>
-                        <input type="text" name="no_hp" value="{{ old('no_hp') }}" placeholder="Contoh: 081234567890" class="input input-bordered input-sm text-xs @error('no_hp') input-error @enderror" />
+                        <input type="text" name="no_hp" value="{{ old('no_hp') }}" placeholder="Contoh: 081234567890" class="input input-bordered input-sm w-full text-xs @error('no_hp') input-error @enderror" />
                         @error('no_hp')
                             <span class="text-error text-[11px] mt-1">{{ $message }}</span>
                         @enderror
@@ -79,15 +78,15 @@
                     <label class="label py-1">
                         <span class="label-text font-semibold text-xs">Alamat Lengkap</span>
                     </label>
-                    <textarea name="alamat" rows="3" placeholder="Alamat rumah orang tua" class="textarea textarea-bordered textarea-sm text-xs @error('alamat') textarea-error @enderror">{{ old('alamat') }}</textarea>
+                    <textarea name="alamat" rows="3" placeholder="Alamat rumah orang tua" class="textarea textarea-bordered textarea-sm w-full text-xs @error('alamat') textarea-error @enderror">{{ old('alamat') }}</textarea>
                     @error('alamat')
                         <span class="text-error text-[11px] mt-1">{{ $message }}</span>
                     @enderror
                 </div>
 
-                <div class="flex justify-end gap-2 pt-4 border-t border-base-200">
-                    <a href="{{ route('superadmin.orang_tua.index') }}" class="btn btn-ghost btn-sm text-xs">Batal</a>
-                    <button type="submit" class="btn btn-primary bg-emerald-600 hover:bg-emerald-700 text-white btn-sm text-xs font-bold">
+                <div class="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-4 border-t border-[#E2DFD7]">
+                    <a href="{{ route('superadmin.orang_tua.index') }}" class="btn btn-ghost btn-sm text-xs w-full sm:w-auto">Batal</a>
+                    <button type="submit" class="btn btn-primary btn-sm rounded-lg text-xs font-semibold w-full sm:w-auto">
                         Buat Akun Wali Santri
                     </button>
                 </div>

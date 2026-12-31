@@ -42,6 +42,11 @@
 }
 
 /* Base & Typography */
+html,
+body {
+    overflow-x: clip;
+}
+
 body {
     background-color: var(--tpq-bg-canvas);
     color: var(--tpq-text-primary);

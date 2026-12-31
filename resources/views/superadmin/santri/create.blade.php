@@ -24,7 +24,7 @@
                         <label class="label py-1">
                             <span class="label-text font-semibold text-xs">Nomor Induk Santri (NIS) <span class="text-error">*</span></span>
                         </label>
-                        <input type="text" name="nis" value="{{ old('nis') }}" required placeholder="Contoh: 2026005" class="input input-bordered input-sm text-xs @error('nis') input-error @enderror" />
+                        <input type="text" name="nis" value="{{ old('nis') }}" required placeholder="Contoh: 2026005" class="input input-bordered input-sm w-full text-xs @error('nis') input-error @enderror" />
                         @error('nis')
                             <span class="text-error text-[11px] mt-1">{{ $message }}</span>
                         @enderror
@@ -34,7 +34,7 @@
                         <label class="label py-1">
                             <span class="label-text font-semibold text-xs">Jilid / Tingkat Kelas <span class="text-error">*</span></span>
                         </label>
-                        <select name="jilid_kelas" required class="select select-bordered select-sm text-xs @error('jilid_kelas') select-error @enderror">
+                        <select name="jilid_kelas" required class="select select-bordered select-sm w-full text-xs @error('jilid_kelas') select-error @enderror">
                             <option value="">-- Pilih Jilid --</option>
                             @foreach($daftarJilid as $j)
                                 <option value="{{ $j }}" {{ old('jilid_kelas') === $j ? 'selected' : '' }}>{{ $j }}</option>
@@ -50,7 +50,7 @@
                     <label class="label py-1">
                         <span class="label-text font-semibold text-xs">Nama Lengkap Santri <span class="text-error">*</span></span>
                     </label>
-                    <input type="text" name="nama_lengkap" value="{{ old('nama_lengkap') }}" required placeholder="Nama lengkap santri" class="input input-bordered input-sm text-xs @error('nama_lengkap') input-error @enderror" />
+                    <input type="text" name="nama_lengkap" value="{{ old('nama_lengkap') }}" required placeholder="Nama lengkap santri" class="input input-bordered input-sm w-full text-xs @error('nama_lengkap') input-error @enderror" />
                     @error('nama_lengkap')
                         <span class="text-error text-[11px] mt-1">{{ $message }}</span>
                     @enderror
@@ -61,7 +61,7 @@
                         <label class="label py-1">
                             <span class="label-text font-semibold text-xs">Jenis Kelamin <span class="text-error">*</span></span>
                         </label>
-                        <select name="jenis_kelamin" required class="select select-bordered select-sm text-xs @error('jenis_kelamin') select-error @enderror">
+                        <select name="jenis_kelamin" required class="select select-bordered select-sm w-full text-xs @error('jenis_kelamin') select-error @enderror">
                             <option value="L" {{ old('jenis_kelamin', 'L') === 'L' ? 'selected' : '' }}>Laki-laki (Putra)</option>
                             <option value="P" {{ old('jenis_kelamin') === 'P' ? 'selected' : '' }}>Perempuan (Putri)</option>
                         </select>
@@ -71,14 +71,14 @@
                         <label class="label py-1">
                             <span class="label-text font-semibold text-xs">Tempat Lahir</span>
                         </label>
-                        <input type="text" name="tempat_lahir" value="{{ old('tempat_lahir') }}" placeholder="Kota kelahiran" class="input input-bordered input-sm text-xs" />
+                        <input type="text" name="tempat_lahir" value="{{ old('tempat_lahir') }}" placeholder="Kota kelahiran" class="input input-bordered input-sm w-full text-xs" />
                     </div>
 
                     <div class="form-control">
                         <label class="label py-1">
                             <span class="label-text font-semibold text-xs">Tanggal Lahir</span>
                         </label>
-                        <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir') }}" class="input input-bordered input-sm text-xs" />
+                        <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir') }}" class="input input-bordered input-sm w-full text-xs" />
                     </div>
                 </div>
 
@@ -86,7 +86,7 @@
                     <label class="label py-1">
                         <span class="label-text font-semibold text-xs">Hubungkan dengan Wali Santri (Orang Tua)</span>
                     </label>
-                    <select name="orang_tua_id" class="select select-bordered select-sm text-xs">
+                    <select name="orang_tua_id" class="select select-bordered select-sm w-full text-xs">
                         <option value="">-- Belum Dihubungkan / Pilih Nanti --</option>
                         @foreach($orangTuaList as $ot)
                             <option value="{{ $ot->id }}" {{ old('orang_tua_id') == $ot->id ? 'selected' : '' }}>
@@ -107,9 +107,9 @@
                     </label>
                 </div>
 
-                <div class="flex justify-end gap-2 pt-4 border-t border-base-200">
-                    <a href="{{ route('superadmin.santri.index') }}" class="btn btn-ghost btn-sm text-xs">Batal</a>
-                    <button type="submit" class="btn btn-primary bg-emerald-600 hover:bg-emerald-700 text-white btn-sm text-xs font-bold">
+                <div class="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-4 border-t border-[#E2DFD7]">
+                    <a href="{{ route('superadmin.santri.index') }}" class="btn btn-ghost btn-sm text-xs w-full sm:w-auto">Batal</a>
+                    <button type="submit" class="btn btn-primary btn-sm rounded-lg text-xs font-semibold w-full sm:w-auto">
                         Simpan Santri
                     </button>
                 </div>
