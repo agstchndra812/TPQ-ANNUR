@@ -106,6 +106,8 @@ class DashboardController extends Controller
                 ->get();
         }
 
+        $latestCatatanSetoran = $recentSetoran->first(fn ($item) => ! empty($item->catatan));
+
         return view('parent.dashboard', [
             'orangTua' => $orangTua,
             'santriList' => $santriList,
@@ -113,7 +115,8 @@ class DashboardController extends Controller
             'stats' => $stats,
             'recentSetoran' => $recentSetoran,
             'recentPresensi' => $recentPresensi,
-            'currentMonthName' => Carbon::now()->isoFormat('MMMM Y'),
+            'latestCatatanSetoran' => $latestCatatanSetoran,
+            'currentMonthName' => Carbon::now('Asia/Jakarta')->locale('id')->isoFormat('MMMM Y'),
             'currentMonth' => $bulanSekarang,
             'currentYear' => $tahunSekarang,
         ]);

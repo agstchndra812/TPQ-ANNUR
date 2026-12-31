@@ -102,6 +102,7 @@
 
                 <div class="form-control pt-2">
                     <label class="cursor-pointer label justify-start gap-3 p-0">
+                        <input type="hidden" name="status_aktif" value="0" />
                         <input type="checkbox" name="status_aktif" value="1" {{ old('status_aktif', $santri->status_aktif) ? 'checked' : '' }} class="checkbox checkbox-sm checkbox-primary" />
                         <span class="label-text font-medium text-xs">Status Santri Aktif Mengaji di TPQ</span>
                     </label>

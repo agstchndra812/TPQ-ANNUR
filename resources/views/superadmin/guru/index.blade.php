@@ -10,7 +10,7 @@
             <h1 class="text-2xl font-bold text-base-content">Data Guru TPQ Annur</h1>
             <p class="text-sm text-base-content/60 mt-1">Kelola akun guru / ustadz yang mengajar di TPQ</p>
         </div>
-        <a href="{{ route('superadmin.guru.create') }}" class="btn btn-primary btn-sm">
+        <a href="{{ route('superadmin.guru.create') }}" class="btn btn-primary btn-sm rounded-lg text-xs font-semibold">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
             Tambah Guru Baru
         </a>
@@ -49,40 +49,37 @@
                 <div class="overflow-x-auto">
                     <table class="table table-zebra">
                         <thead>
-                            <tr class="bg-base-200">
-                                <th class="w-12 text-center">#</th>
+                            <tr>
+                                <th class="w-12 text-center">No</th>
                                 <th>Nama Lengkap</th>
                                 <th>Email</th>
                                 <th class="text-center">Tanggal Daftar</th>
-                                <th class="text-center w-32">Aksi</th>
+                                <th class="text-center w-24">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($guruList as $index => $guru)
-                                <tr class="hover">
-                                    <td class="font-mono text-xs text-base-content/60 text-center">{{ $guruList->firstItem() + $index }}</td>
+                                <tr class="hover:bg-[#FAF9F6]">
+                                    <td class="text-xs text-[#78716C] text-center tabular-nums">{{ $guruList->firstItem() + $index }}</td>
                                     <td>
-                                        <div class="font-semibold text-sm">{{ $guru->name }}</div>
-                                        <div class="badge badge-success badge-xs mt-1">Guru</div>
+                                        <div class="font-semibold text-xs text-[#1C1917]">{{ $guru->name }}</div>
                                     </td>
                                     <td>
-                                        <span class="text-xs text-base-content/70">{{ $guru->email }}</span>
+                                        <span class="text-xs text-[#57534E]">{{ $guru->email }}</span>
                                     </td>
-                                    <td class="text-xs text-base-content/70 text-center">
-                                        {{ $guru->created_at->format('d M Y') }}
+                                    <td class="text-xs text-[#57534E] text-center tabular-nums">
+                                        {{ $guru->created_at->locale('id')->isoFormat('D MMM Y') }}
                                     </td>
                                     <td class="text-center">
                                         <div class="flex justify-center gap-1">
-                                            <a href="{{ route('superadmin.guru.edit', $guru->id) }}" class="btn btn-ghost btn-xs text-info">
+                                            <a href="{{ route('superadmin.guru.edit', $guru->id) }}" class="btn btn-ghost btn-xs text-[#2D5A3D]" title="Ubah">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
-                                                Edit
                                             </a>
-                                            <form method="POST" action="{{ route('superadmin.guru.destroy', $guru->id) }}" onsubmit="return confirm('Yakin ingin menghapus akun guru {{ $guru->name }}?');" class="inline">
+                                            <form method="POST" action="{{ route('superadmin.guru.destroy', $guru->id) }}" onsubmit='return confirm(@json("Yakin ingin menghapus akun guru {$guru->name}?"))' class="inline">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-ghost btn-xs text-error">
+                                                <button type="submit" class="btn btn-ghost btn-xs text-[#B91C1C]" title="Hapus">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                                                    Hapus
                                                 </button>
                                             </form>
                                         </div>

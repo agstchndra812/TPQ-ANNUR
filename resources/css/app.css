@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './tokens.css';
 @plugin "daisyui";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -6,6 +7,124 @@
 @source '../views/**/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Override DaisyUI emerald theme tokens to match TPQ Annur Design Tokens */
+[data-theme="emerald"] {
+    --color-base-100: var(--tpq-bg-surface);
+    --color-base-200: var(--tpq-bg-canvas);
+    --color-base-300: var(--tpq-border);
+    --color-base-content: var(--tpq-text-primary);
+
+    --color-primary: var(--tpq-primary);
+    --color-primary-content: #ffffff;
+    --color-secondary: var(--tpq-neutral);
+    --color-secondary-content: #ffffff;
+    --color-accent: var(--tpq-warning);
+    --color-accent-content: #ffffff;
+    --color-neutral: #292524;
+    --color-neutral-content: #FAF9F6;
+
+    --color-success: var(--tpq-primary);
+    --color-success-content: #ffffff;
+    --color-info: var(--tpq-neutral);
+    --color-info-content: #ffffff;
+    --color-warning: var(--tpq-warning);
+    --color-warning-content: #ffffff;
+    --color-error: var(--tpq-danger);
+    --tpq-error-content: #ffffff;
+
+    --radius-selector: var(--tpq-radius-md);
+    --radius-field: var(--tpq-radius-md);
+    --radius-box: var(--tpq-radius-lg);
+}
+
+/* Base & Typography */
+body {
+    background-color: var(--tpq-bg-canvas);
+    color: var(--tpq-text-primary);
+}
+
+.tabular-nums,
+.tpq-num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Remove default browser blue focus outlines everywhere */
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(45, 90, 61, 0.22) !important;
+}
+
+/* Input group (like login email/password) should focus cleanly on wrapper without double inner border */
+.tpq-input-group {
+    border: 1px solid var(--tpq-border-strong);
+    border-radius: var(--tpq-radius-md);
+    background-color: var(--tpq-bg-surface);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tpq-input-group:focus-within {
+    border-color: var(--tpq-primary);
+    box-shadow: 0 0 0 2px rgba(45, 90, 61, 0.18);
+}
+
+.tpq-input-group input:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Consistent flat cards with 1px warm border */
+.tpq-card {
+    background-color: var(--tpq-bg-surface);
+    border: 1px solid var(--tpq-border);
+    border-radius: var(--tpq-radius-lg);
+    box-shadow: var(--tpq-shadow-sm);
+}
+
+/* Standard square checkbox (never round) */
+.checkbox {
+    border-radius: 0.25rem !important;
+}
+
+/* Primary & outline button normalization */
+.btn-primary {
+    background-color: var(--tpq-primary) !important;
+    border-color: var(--tpq-primary) !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--tpq-primary-hover) !important;
+    border-color: var(--tpq-primary-hover) !important;
+}
+
+.btn-outline.btn-primary {
+    background-color: transparent !important;
+    color: var(--tpq-primary) !important;
+    border-color: var(--tpq-primary-border) !important;
+}
+
+.btn-outline.btn-primary:hover {
+    background-color: var(--tpq-primary-soft) !important;
+    color: var(--tpq-primary-text) !important;
+    border-color: var(--tpq-primary) !important;
+}
+
+/* Table consistency */
+.table th {
+    font-weight: 600;
+    color: var(--tpq-text-secondary);
+    background-color: var(--tpq-bg-subtle);
+    border-bottom: 1px solid var(--tpq-border);
+}
+
+.table td {
+    border-bottom: 1px solid var(--tpq-border);
 }

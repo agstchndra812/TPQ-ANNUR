@@ -1,0 +1,50 @@
+/*
+ * TPQ Annur Bogor — Design Tokens
+ * Warm off-white canvas, calm olive-green primary, muted amber accent, 1px warm borders.
+ */
+:root {
+    /* Surfaces */
+    --tpq-bg-canvas: #FAF9F6;
+    --tpq-bg-surface: #FFFFFF;
+    --tpq-bg-subtle: #F3F1EC;
+    --tpq-bg-hover: #ECE9E2;
+
+    /* Borders */
+    --tpq-border: #E2DFD7;
+    --tpq-border-strong: #CFCAC0;
+
+    /* Text */
+    --tpq-text-primary: #1C1917;
+    --tpq-text-secondary: #57534E;
+    --tpq-text-muted: #78716C;
+
+    /* Primary (Calm Olive / Deep Forest Green) */
+    --tpq-primary: #2D5A3D;
+    --tpq-primary-hover: #234730;
+    --tpq-primary-soft: #EBF2ED;
+    --tpq-primary-border: #C2D6C8;
+    --tpq-primary-text: #1E402B;
+
+    /* Warning / Mengulang (Muted Warm Amber) */
+    --tpq-warning: #B45309;
+    --tpq-warning-soft: #FEF3C7;
+    --tpq-warning-border: #F5D08A;
+    --tpq-warning-text: #92400E;
+
+    /* Danger / Alpa (Muted Crimson) */
+    --tpq-danger: #B91C1C;
+    --tpq-danger-soft: #FEE2E2;
+    --tpq-danger-border: #FCA5A5;
+    --tpq-danger-text: #991B1B;
+
+    /* Neutral / Info replacement (Warm Stone, NO cyan/indigo) */
+    --tpq-neutral: #57534E;
+    --tpq-neutral-soft: #F3F1EC;
+    --tpq-neutral-border: #D6D2C9;
+
+    /* Radii & Shadows */
+    --tpq-radius-sm: 0.375rem;
+    --tpq-radius-md: 0.5rem;
+    --tpq-radius-lg: 0.75rem;
+    --tpq-shadow-sm: 0 1px 2px 0 rgba(28, 25, 23, 0.04);
+}

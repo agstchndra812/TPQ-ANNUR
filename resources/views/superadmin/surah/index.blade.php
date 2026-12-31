@@ -40,21 +40,23 @@
         <div class="card-body p-0">
             <div class="overflow-x-auto">
                 <table class="table table-zebra table-sm">
-                    <thead class="bg-base-200 text-base-content/70 text-xs">
+                    <thead class="text-xs">
                         <tr>
-                            <th class="w-20 text-center">No.</th>
+                            <th class="w-16 text-center">No</th>
                             <th>Nama Surah</th>
                             <th class="w-32 text-center">Jumlah Ayat</th>
-                            <th class="w-24 text-center">Juz</th>
+                            <th class="w-28 text-center">Juz</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse($surahs as $surah)
-                            <tr class="hover">
-                                <td class="font-bold text-emerald-800 text-center">{{ $surah->nomor_surah }}</td>
-                                <td class="font-semibold text-emerald-900">{{ $surah->nama_surah }}</td>
-                                <td class="text-center">{{ $surah->jumlah_ayat }} Ayat</td>
-                                <td class="text-center"><span class="badge badge-sm badge-outline">Juz {{ $surah->juz }}</span></td>
+                            <tr class="hover:bg-[#FAF9F6]">
+                                <td class="font-semibold text-[#1E402B] text-center tabular-nums">{{ $surah->nomor_surah }}</td>
+                                <td class="font-semibold text-[#1C1917]">{{ $surah->nama_surah }}</td>
+                                <td class="text-center tabular-nums text-[#57534E]">{{ $surah->jumlah_ayat }} Ayat</td>
+                                <td class="text-center">
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F3F1EC] text-[#57534E] border border-[#D6D2C9] tabular-nums whitespace-nowrap">{{ $surah->juzDisplay() }}</span>
+                                </td>
                             </tr>
                         @empty
                             <tr>

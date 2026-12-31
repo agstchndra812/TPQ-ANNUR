@@ -144,7 +144,7 @@
             <td class="header-title">
                 <h2>TPQ ANNUR BOGOR</h2>
                 <h3>TAMAN PENDIDIKAN AL-QUR'AN ANNUR</h3>
-                <p>Jl. Sukasari No. 10, Bogor Timur, Kota Bogor, Jawa Barat 16142 | Telp/WA: 0812-3456-7890</p>
+                <p>Ciapus, Kec. Tamansari, Kab. Bogor, Jawa Barat 16610 | Telp/WA: 0812-0000-0000</p>
                 <p>Izin Operasional Kemenag: Kd.10.02/4/PP.00.8/042/2021</p>
             </td>
         </tr>
@@ -230,8 +230,16 @@
                     <td class="text-center">{{ $item->tanggal_setoran->format('d/m/Y') }}</td>
                     <td>Surah {{ $item->surah->nama_surah }} (Ayat {{ $item->ayat_mulai }}-{{ $item->ayat_selesai }})</td>
                     <td class="text-center">
-                        <span class="{{ $item->nilai === 'Mumtaz' ? 'badge-mumtaz' : ($item->nilai === 'Jayyid' ? 'badge-jayyid' : 'badge-ulang') }}">
-                            {{ $item->nilai }}
+                        @php
+                            $nilaiClass = match($item->nilai) {
+                                'Mumtaz' => 'badge-mumtaz',
+                                'Jayyid Jiddan', 'Jayyid' => 'badge-jayyid',
+                                'Mengulang' => 'badge-ulang',
+                                default => '',
+                            };
+                        @endphp
+                        <span class="{{ $nilaiClass }}">
+                            {{ $item->nilai ?: '-' }}
                         </span>
                     </td>
                     <td>{{ $item->catatan ?? '-' }}</td>
@@ -265,8 +273,16 @@
                     <td class="text-center">{{ $item->tanggal_setoran->format('d/m/Y') }}</td>
                     <td>Surah {{ $item->surah->nama_surah }} (Ayat {{ $item->ayat_mulai }}-{{ $item->ayat_selesai }})</td>
                     <td class="text-center">
-                        <span class="{{ $item->nilai === 'Mumtaz' ? 'badge-mumtaz' : ($item->nilai === 'Jayyid' ? 'badge-jayyid' : 'badge-ulang') }}">
-                            {{ $item->nilai }}
+                        @php
+                            $nilaiClass = match($item->nilai) {
+                                'Mumtaz' => 'badge-mumtaz',
+                                'Jayyid Jiddan', 'Jayyid' => 'badge-jayyid',
+                                'Mengulang' => 'badge-ulang',
+                                default => '',
+                            };
+                        @endphp
+                        <span class="{{ $nilaiClass }}">
+                            {{ $item->nilai ?: '-' }}
                         </span>
                     </td>
                     <td>{{ $item->catatan ?? '-' }}</td>

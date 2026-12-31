@@ -36,13 +36,18 @@ class LaporanController extends Controller
         $santriList = $query->orderBy('nama_lengkap')->paginate(12)->withQueryString();
         $daftarJilid = ['Jilid 1', 'Jilid 2', 'Jilid 3', 'Jilid 4', 'Jilid 5', 'Jilid 6', "Al-Qur'an", 'Tahfidz'];
 
+        $bulan = (int) $request->query('bulan', Carbon::now()->month);
+        $tahun = (int) $request->query('tahun', Carbon::now()->year);
+        $bulan = max(1, min(12, $bulan));
+        $tahun = max(2000, min(2100, $tahun));
+
         return view('superadmin.laporan.index', [
             'santriList' => $santriList,
             'daftarJilid' => $daftarJilid,
             'search' => $search,
             'selectedJilid' => $jilid,
-            'currentMonth' => Carbon::now()->month,
-            'currentYear' => Carbon::now()->year,
+            'currentMonth' => $bulan,
+            'currentYear' => $tahun,
         ]);
     }
 
@@ -51,8 +56,8 @@ class LaporanController extends Controller
      */
     public function cetakRapor(Santri $santri, Request $request): Response
     {
-        $bulan = (int) $request->query('bulan', Carbon::now()->month);
-        $tahun = (int) $request->query('tahun', Carbon::now()->year);
+        $bulan = max(1, min(12, (int) $request->query('bulan', Carbon::now()->month)));
+        $tahun = max(2000, min(2100, (int) $request->query('tahun', Carbon::now()->year)));
 
         $santri->load(['orangTua.user']);
 

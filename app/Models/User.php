@@ -70,4 +70,43 @@ class User extends Authenticatable
     {
         return $this->role === 'parent';
     }
+
+    /**
+     * Extract clean 2-letter avatar initials, skipping Indonesian/Islamic titles.
+     */
+    public function initials(): string
+    {
+        $clean = trim((string) $this->name);
+        $titlePattern = '/^(ustadzah|ustadz|ust\.?|hj\.?|h\.?|kh\.?|prof\.?|drs\.?|dr\.?|ir\.?)\s+/i';
+
+        while (preg_match($titlePattern, $clean)) {
+            $clean = trim((string) preg_replace($titlePattern, '', $clean, 1));
+        }
+
+        if ($clean === '') {
+            $clean = trim((string) $this->name);
+        }
+
+        $words = preg_split('/\s+/', $clean, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+        if (count($words) >= 2) {
+            return mb_strtoupper(mb_substr($words[0], 0, 1).mb_substr($words[1], 0, 1));
+        }
+
+        return mb_strtoupper(mb_substr($clean, 0, 2));
+    }
+
+    /**
+     * Format greeting for Guru without duplicating Ustadz/Ustadzah titles.
+     */
+    public function guruGreeting(): string
+    {
+        $name = trim((string) $this->name);
+
+        if (preg_match('/^(ustadzah|ustadz|ust\.?)\b/i', $name)) {
+            return 'Assalamualaikum, '.$name;
+        }
+
+        return 'Assalamualaikum, Ustadz/ah '.$name;
+    }
 }

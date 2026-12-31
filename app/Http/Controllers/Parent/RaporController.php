@@ -25,8 +25,8 @@ class RaporController extends Controller
             abort(403, 'Akses ditolak. Anda hanya diizinkan mengunduh rapor anak Anda sendiri.');
         }
 
-        $bulan = (int) $request->query('bulan', Carbon::now()->month);
-        $tahun = (int) $request->query('tahun', Carbon::now()->year);
+        $bulan = max(1, min(12, (int) $request->query('bulan', Carbon::now()->month)));
+        $tahun = max(2000, min(2100, (int) $request->query('tahun', Carbon::now()->year)));
 
         $santri->load(['orangTua.user']);
 

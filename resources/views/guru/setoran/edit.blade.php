@@ -87,9 +87,9 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="form-control">
                         <label class="label py-1">
-                            <span class="label-text font-semibold text-xs">Ayat Mulai</span>
+                            <span class="label-text font-semibold text-xs">Ayat Mulai <span class="text-error">*</span></span>
                         </label>
-                        <input type="number" id="ayat_mulai" name="ayat_mulai" value="{{ old('ayat_mulai', $setoran->ayat_mulai) }}" min="1" class="input input-bordered input-sm text-xs @error('ayat_mulai') input-error @enderror" />
+                        <input type="number" id="ayat_mulai" name="ayat_mulai" value="{{ old('ayat_mulai', $setoran->ayat_mulai) }}" min="1" required class="input input-bordered input-sm text-xs @error('ayat_mulai') input-error @enderror" />
                         @error('ayat_mulai')
                             <span class="text-error text-[11px] mt-1">{{ $message }}</span>
                         @enderror
@@ -97,10 +97,10 @@
 
                     <div class="form-control">
                         <label class="label py-1">
-                            <span class="label-text font-semibold text-xs">Ayat Selesai</span>
+                            <span class="label-text font-semibold text-xs">Ayat Selesai <span class="text-error">*</span></span>
                             <span id="max-ayat-hint" class="label-text-alt text-base-content/50"></span>
                         </label>
-                        <input type="number" id="ayat_selesai" name="ayat_selesai" value="{{ old('ayat_selesai', $setoran->ayat_selesai) }}" min="1" class="input input-bordered input-sm text-xs @error('ayat_selesai') input-error @enderror" />
+                        <input type="number" id="ayat_selesai" name="ayat_selesai" value="{{ old('ayat_selesai', $setoran->ayat_selesai) }}" min="1" required class="input input-bordered input-sm text-xs @error('ayat_selesai') input-error @enderror" />
                         @error('ayat_selesai')
                             <span class="text-error text-[11px] mt-1">{{ $message }}</span>
                         @enderror
@@ -115,6 +115,7 @@
                     <select name="nilai" required class="select select-bordered select-sm text-xs @error('nilai') select-error @enderror">
                         <option value="">-- Pilih Penilaian --</option>
                         <option value="Mumtaz" {{ old('nilai', $setoran->nilai) === 'Mumtaz' ? 'selected' : '' }}>Mumtaz (Sangat Lancar)</option>
+                        <option value="Jayyid Jiddan" {{ old('nilai', $setoran->nilai) === 'Jayyid Jiddan' ? 'selected' : '' }}>Jayyid Jiddan (Baik Sekali)</option>
                         <option value="Jayyid" {{ old('nilai', $setoran->nilai) === 'Jayyid' ? 'selected' : '' }}>Jayyid (Lancar)</option>
                         <option value="Mengulang" {{ old('nilai', $setoran->nilai) === 'Mengulang' ? 'selected' : '' }}>Mengulang</option>
                     </select>
@@ -136,7 +137,7 @@
 
                 <div class="flex justify-end gap-2 pt-4 border-t border-base-200">
                     <a href="{{ route('guru.setoran.index') }}" class="btn btn-ghost btn-sm text-xs">Batal</a>
-                    <button type="submit" class="btn btn-primary bg-emerald-600 hover:bg-emerald-700 text-white btn-sm text-xs font-bold">
+                    <button type="submit" class="btn btn-primary btn-sm text-xs font-semibold rounded-lg">
                         Perbarui Setoran
                     </button>
                 </div>
@@ -151,9 +152,12 @@
         const totalAyat = selectedOption.getAttribute('data-ayat');
         if (totalAyat) {
             document.getElementById('max-ayat-hint').textContent = '(Maks: ' + totalAyat + ' ayat)';
+            document.getElementById('ayat_mulai').setAttribute('max', totalAyat);
             document.getElementById('ayat_selesai').setAttribute('max', totalAyat);
         } else {
             document.getElementById('max-ayat-hint').textContent = '';
+            document.getElementById('ayat_mulai').removeAttribute('max');
+            document.getElementById('ayat_selesai').removeAttribute('max');
         }
     }
     document.addEventListener('DOMContentLoaded', function() {

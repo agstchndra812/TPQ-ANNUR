@@ -81,7 +81,7 @@
         <div class="card-body">
             <h3 class="font-bold text-error mb-2">Zona Berbahaya</h3>
             <p class="text-sm text-base-content/70 mb-4">Menghapus akun guru akan menghilangkan akses login mereka ke sistem.</p>
-            <form method="POST" action="{{ route('superadmin.guru.destroy', $guru->id) }}" onsubmit="return confirm('Yakin ingin menghapus akun guru {{ $guru->name }}? Tindakan ini tidak dapat dibatalkan!');">
+            <form method="POST" action="{{ route('superadmin.guru.destroy', $guru->id) }}" onsubmit='return confirm(@json("Yakin ingin menghapus akun guru {$guru->name}? Tindakan ini tidak dapat dibatalkan!"))'>
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn btn-error btn-sm">

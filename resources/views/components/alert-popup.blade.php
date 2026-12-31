@@ -21,8 +21,8 @@
             Toast.fire({
                 icon: 'success',
                 title: 'Berhasil!',
-                text: '{{ session('success') }}',
-                background: '#10b981',
+                text: @json(session('success')),
+                background: '#2D5A3D',
                 color: '#ffffff'
             });
         @endif
@@ -31,8 +31,8 @@
             Toast.fire({
                 icon: 'error',
                 title: 'Gagal!',
-                text: '{{ session('error') }}',
-                background: '#ef4444',
+                text: @json(session('error')),
+                background: '#B91C1C',
                 color: '#ffffff',
                 timer: 4000
             });
@@ -42,8 +42,8 @@
             Toast.fire({
                 icon: 'warning',
                 title: 'Perhatian!',
-                text: '{{ session('warning') }}',
-                background: '#f59e0b',
+                text: @json(session('warning')),
+                background: '#B45309',
                 color: '#ffffff',
                 timer: 4000
             });
@@ -53,8 +53,8 @@
             Toast.fire({
                 icon: 'info',
                 title: 'Informasi',
-                text: '{{ session('info') }}',
-                background: '#3b82f6',
+                text: @json(session('info')),
+                background: '#57534E',
                 color: '#ffffff'
             });
         @endif
@@ -81,11 +81,16 @@
 
 <!-- Custom Toast Styles -->
 <style>
+    .swal2-container.swal2-top-end {
+        padding: 1rem 1.25rem !important;
+    }
+
     .swal2-toast {
         padding: 0.75rem 1rem !important;
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+        box-shadow: 0 4px 12px rgba(28, 25, 23, 0.12) !important;
         border-radius: 0.5rem !important;
         font-size: 0.875rem !important;
+        max-width: calc(100vw - 2.5rem) !important;
     }
     
     .swal2-toast .swal2-title {

@@ -44,7 +44,7 @@
                     <button type="submit" class="btn btn-sm btn-outline btn-primary text-xs flex-1 sm:flex-none">
                         Cari / Filter
                     </button>
-                    @if($selectedJilid)
+                    @if($selectedJilid || $bulan != date('n') || $tahun != date('Y'))
                         <a href="{{ route('guru.presensi.rekap') }}" class="btn btn-sm btn-ghost text-xs">Reset</a>
                     @endif
                 </div>
@@ -69,28 +69,28 @@
             }
         @endphp
 
-        <div class="stat bg-base-100 shadow-sm border border-base-300 rounded-lg p-4">
-            <div class="stat-title text-xs">Total Hadir</div>
-            <div class="stat-value text-2xl text-success">{{ $totalHadir }}</div>
-            <div class="stat-desc text-xs">Kehadiran santri</div>
+        <div class="tpq-card p-4">
+            <div class="text-xs text-[#78716C]">Total Hadir</div>
+            <div class="text-2xl font-bold text-[#2D5A3D] tabular-nums mt-1">{{ $totalHadir }}</div>
+            <div class="text-[11px] text-[#78716C]">Kehadiran santri</div>
         </div>
 
-        <div class="stat bg-base-100 shadow-sm border border-base-300 rounded-lg p-4">
-            <div class="stat-title text-xs">Total Izin</div>
-            <div class="stat-value text-2xl text-info">{{ $totalIzin }}</div>
-            <div class="stat-desc text-xs">Izin resmi</div>
+        <div class="tpq-card p-4">
+            <div class="text-xs text-[#78716C]">Total Izin</div>
+            <div class="text-2xl font-bold text-[#57534E] tabular-nums mt-1">{{ $totalIzin }}</div>
+            <div class="text-[11px] text-[#78716C]">Izin resmi</div>
         </div>
 
-        <div class="stat bg-base-100 shadow-sm border border-base-300 rounded-lg p-4">
-            <div class="stat-title text-xs">Total Sakit</div>
-            <div class="stat-value text-2xl text-warning">{{ $totalSakit }}</div>
-            <div class="stat-desc text-xs">Sakit</div>
+        <div class="tpq-card p-4">
+            <div class="text-xs text-[#78716C]">Total Sakit</div>
+            <div class="text-2xl font-bold text-[#B45309] tabular-nums mt-1">{{ $totalSakit }}</div>
+            <div class="text-[11px] text-[#78716C]">Sakit</div>
         </div>
 
-        <div class="stat bg-base-100 shadow-sm border border-base-300 rounded-lg p-4">
-            <div class="stat-title text-xs">Total Alpa</div>
-            <div class="stat-value text-2xl text-error">{{ $totalAlpa }}</div>
-            <div class="stat-desc text-xs">Tanpa keterangan</div>
+        <div class="tpq-card p-4">
+            <div class="text-xs text-[#78716C]">Total Alpa</div>
+            <div class="text-2xl font-bold text-[#B91C1C] tabular-nums mt-1">{{ $totalAlpa }}</div>
+            <div class="text-[11px] text-[#78716C]">Tanpa keterangan</div>
         </div>
     </div>
 
@@ -123,30 +123,22 @@
                                 $total = $santri->presensi->count();
                                 $persentase = $total > 0 ? round(($hadir / $total) * 100, 1) : 0;
                             @endphp
-                            <tr class="hover">
-                                <td class="text-xs text-base-content/60 text-center">{{ $index + 1 }}</td>
-                                <td class="font-mono text-xs font-bold text-emerald-800">{{ $santri->nis }}</td>
+                            <tr class="hover:bg-[#FAF9F6]">
+                                <td class="text-xs text-[#78716C] text-center tabular-nums">{{ $index + 1 }}</td>
+                                <td class="text-xs font-semibold text-[#1E402B] tabular-nums">{{ $santri->nis }}</td>
                                 <td>
-                                    <div class="font-bold text-xs">{{ $santri->nama_lengkap }}</div>
+                                    <div class="font-semibold text-xs text-[#1C1917]">{{ $santri->nama_lengkap }}</div>
                                 </td>
                                 <td class="text-center">
-                                    <span class="badge badge-xs badge-ghost font-medium">{{ $santri->jilid_kelas }}</span>
+                                    <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F3F1EC] text-[#57534E] border border-[#D6D2C9] whitespace-nowrap">{{ $santri->jilid_kelas }}</span>
                                 </td>
-                                <td class="text-center font-bold text-xs text-success">{{ $hadir }}</td>
-                                <td class="text-center font-bold text-xs text-info">{{ $izin }}</td>
-                                <td class="text-center font-bold text-xs text-warning">{{ $sakit }}</td>
-                                <td class="text-center font-bold text-xs text-error">{{ $alpa }}</td>
-                                <td class="text-center font-bold text-xs">{{ $total }}</td>
+                                <td class="text-center font-bold text-xs text-[#2D5A3D] tabular-nums">{{ $hadir }}</td>
+                                <td class="text-center font-bold text-xs text-[#57534E] tabular-nums">{{ $izin }}</td>
+                                <td class="text-center font-bold text-xs text-[#B45309] tabular-nums">{{ $sakit }}</td>
+                                <td class="text-center font-bold text-xs text-[#B91C1C] tabular-nums">{{ $alpa }}</td>
+                                <td class="text-center font-bold text-xs text-[#1C1917] tabular-nums">{{ $total }}</td>
                                 <td class="text-center">
-                                    @if($persentase >= 90)
-                                        <span class="badge badge-sm badge-success text-white font-bold">{{ $persentase }}%</span>
-                                    @elseif($persentase >= 75)
-                                        <span class="badge badge-sm badge-info text-white font-bold">{{ $persentase }}%</span>
-                                    @elseif($persentase >= 60)
-                                        <span class="badge badge-sm badge-warning text-white font-bold">{{ $persentase }}%</span>
-                                    @else
-                                        <span class="badge badge-sm badge-error text-white font-bold">{{ $persentase }}%</span>
-                                    @endif
+                                    <x-attendance-badge :percentage="$persentase" />
                                 </td>
                             </tr>
                         @empty

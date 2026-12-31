@@ -24,11 +24,13 @@ class OrangTuaController extends Controller
         $query = OrangTua::with(['user', 'santri']);
 
         if ($search) {
-            $query->whereHas('user', function ($q) use ($search): void {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
-            })->orWhere('no_hp', 'like', "%{$search}%")
-              ->orWhere('alamat', 'like', "%{$search}%");
+            $query->where(function ($outer) use ($search): void {
+                $outer->whereHas('user', function ($q) use ($search): void {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%");
+                })->orWhere('no_hp', 'like', "%{$search}%")
+                    ->orWhere('alamat', 'like', "%{$search}%");
+            });
         }
 
         $orangTuaList = $query->latest('id')->paginate(10)->withQueryString();
@@ -97,6 +99,7 @@ class OrangTuaController extends Controller
     public function update(Request $request, OrangTua $orangTua): RedirectResponse
     {
         $user = $orangTua->user;
+        abort_unless($user, 404);
 
         $request->validate([
             'name' => ['required', 'string', 'max:255'],

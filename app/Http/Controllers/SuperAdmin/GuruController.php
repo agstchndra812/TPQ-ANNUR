@@ -71,6 +71,8 @@ class GuruController extends Controller
      */
     public function edit(User $guru): View
     {
+        abort_unless($guru->isGuru(), 404);
+
         return view('superadmin.guru.edit', [
             'guru' => $guru,
         ]);
@@ -81,6 +83,8 @@ class GuruController extends Controller
      */
     public function update(Request $request, User $guru): RedirectResponse
     {
+        abort_unless($guru->isGuru(), 404);
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($guru->id)],
@@ -107,6 +111,8 @@ class GuruController extends Controller
      */
     public function destroy(User $guru): RedirectResponse
     {
+        abort_unless($guru->isGuru(), 404);
+
         $name = $guru->name;
         $guru->delete();
 

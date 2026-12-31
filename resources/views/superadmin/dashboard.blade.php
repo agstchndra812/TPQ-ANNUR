@@ -1,129 +1,202 @@
 @extends('layouts.superadmin')
 
-@section('title', 'Dashboard SuperAdmin')
+@section('title', 'Dashboard Kepala TPQ')
 
 @section('content')
 <div class="space-y-6">
-    <!-- Welcome Banner -->
-    <div class="bg-gradient-to-r from-emerald-800 to-teal-700 rounded-2xl p-6 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <!-- Header 1 Baris -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2DFD7]">
         <div>
-            <span class="badge badge-sm bg-white/20 text-white border-none font-medium mb-2">{{ date('l, d F Y') }}</span>
-            <h1 class="text-2xl font-black tracking-tight">Dashboard SuperAdmin - {{ Auth::user()->name }}</h1>
-            <p class="text-emerald-100 text-sm mt-1">Kelola semua master data TPQ Annur Bogor</p>
+            <h1 class="text-xl sm:text-2xl font-bold text-[#1C1917] tracking-tight">
+                Ringkasan Operasional — {{ Auth::user()->name }}
+            </h1>
+            <p class="text-xs text-[#78716C] mt-1 tabular-nums">
+                {{ $tanggalHariIni }} • Waktu Indonesia Barat (WIB)
+            </p>
         </div>
         <div class="flex flex-wrap gap-2">
-            <a href="{{ route('superadmin.santri.create') }}" class="btn btn-sm bg-white text-emerald-800 hover:bg-emerald-50 border-none font-bold shadow-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
-                Tambah Santri
+            <a href="{{ route('superadmin.santri.create') }}" class="btn btn-sm btn-primary rounded-lg text-xs font-semibold">
+                + Tambah Santri
             </a>
-            <a href="{{ route('superadmin.guru.create') }}" class="btn btn-sm bg-emerald-600 hover:bg-emerald-500 text-white border-none font-bold shadow-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
-                Tambah Guru
+            <a href="{{ route('superadmin.guru.create') }}" class="btn btn-sm btn-outline btn-primary rounded-lg text-xs font-semibold">
+                + Tambah Guru
+            </a>
+            <a href="{{ route('superadmin.laporan.index') }}" class="btn btn-sm btn-ghost border border-[#E2DFD7] bg-white hover:bg-[#F3F1EC] rounded-lg text-xs font-semibold text-[#57534E]">
+                Cetak Rapor PDF
             </a>
         </div>
     </div>
 
-    <!-- Stats Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Stat: Total Santri -->
-        <div class="card bg-base-100 shadow-sm border border-base-300">
-            <div class="card-body p-5">
+    <!-- Fokus Perhatian Harian -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Status Presensi Hari Ini -->
+        <div class="tpq-card p-5 flex flex-col justify-between">
+            <div>
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-base-content/60 uppercase tracking-wider">Total Santri</span>
-                    <div class="p-2 rounded-xl bg-emerald-100 text-emerald-700">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
-                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#78716C]">Presensi Hari Ini</span>
+                    @if($stats['presensi_hari_ini'] === 0)
+                        <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#FEF3C7] text-[#92400E] border border-[#F5D08A]">Belum Diisi</span>
+                    @elseif($stats['presensi_hari_ini'] < $stats['santri_aktif'])
+                        <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#F3F1EC] text-[#57534E] border border-[#D6D2C9]">Sebagian</span>
+                    @else
+                        <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#EBF2ED] text-[#1E402B] border border-[#C2D6C8]">Lengkap</span>
+                    @endif
                 </div>
-                <div class="text-3xl font-black mt-2 text-base-content">{{ $stats['total_santri'] }}</div>
-                <div class="text-xs text-base-content/60 mt-1">
-                    <span>Santri Aktif: <b>{{ $stats['santri_aktif'] }}</b></span>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span class="text-3xl font-bold text-[#1C1917] tabular-nums">{{ $stats['presensi_hari_ini'] }}</span>
+                    <span class="text-sm text-[#78716C] tabular-nums">/ {{ $stats['santri_aktif'] }} santri aktif</span>
                 </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#E2DFD7] flex items-center justify-between text-xs text-[#57534E] tabular-nums">
+                <span>Hadir: <b class="text-[#2D5A3D]">{{ $stats['hadir_hari_ini'] }}</b></span>
+                <span>Alpa: <b class="{{ $stats['alpa_hari_ini'] > 0 ? 'text-[#B91C1C]' : 'text-[#57534E]' }}">{{ $stats['alpa_hari_ini'] }}</b></span>
             </div>
         </div>
 
-        <!-- Stat: Total Guru -->
-        <div class="card bg-base-100 shadow-sm border border-base-300">
-            <div class="card-body p-5">
+        <!-- Rekap Setoran Bulan Ini -->
+        <div class="tpq-card p-5 flex flex-col justify-between">
+            <div>
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-base-content/60 uppercase tracking-wider">Total Guru</span>
-                    <div class="p-2 rounded-xl bg-emerald-100 text-emerald-700">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#78716C]">Setoran {{ $bulanIni }}</span>
+                    <span class="text-xs text-[#78716C] tabular-nums">Total: <b class="text-[#1C1917]">{{ $rekapSetoran['total'] }}</b></span>
+                </div>
+                <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+                    <div class="p-2 rounded-lg bg-[#EBF2ED] border border-[#C2D6C8]">
+                        <div class="text-lg font-bold text-[#1E402B] tabular-nums">{{ $rekapSetoran['mumtaz'] }}</div>
+                        <div class="text-[11px] text-[#2D5A3D] font-medium">Mumtaz</div>
+                    </div>
+                    <div class="p-2 rounded-lg bg-[#F3F1EC] border border-[#D6D2C9]">
+                        <div class="text-lg font-bold text-[#1C1917] tabular-nums">{{ $rekapSetoran['jayyid'] }}</div>
+                        <div class="text-[11px] text-[#57534E] font-medium">Jayyid</div>
+                    </div>
+                    <div class="p-2 rounded-lg bg-[#FEF3C7] border border-[#F5D08A]">
+                        <div class="text-lg font-bold text-[#92400E] tabular-nums">{{ $rekapSetoran['mengulang'] }}</div>
+                        <div class="text-[11px] text-[#B45309] font-medium">Mengulang</div>
                     </div>
                 </div>
-                <div class="text-3xl font-black mt-2 text-base-content">{{ $stats['total_guru'] }}</div>
-                <div class="text-xs text-base-content/60 mt-1">
-                    <span>Akun guru terdaftar</span>
-                </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#E2DFD7] text-xs text-[#78716C]">
+                Evaluasi kelancaran hafalan bulan berjalan
             </div>
         </div>
 
-        <!-- Stat: Orang Tua -->
-        <div class="card bg-base-100 shadow-sm border border-base-300">
-            <div class="card-body p-5">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-base-content/60 uppercase tracking-wider">Orang Tua</span>
-                    <div class="p-2 rounded-xl bg-blue-100 text-blue-700">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-                    </div>
+        <!-- Santri Perlu Perhatian (Alpa >= 2 dalam 30 hari) -->
+        <div class="tpq-card p-5 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#78716C]">Santri Perlu Perhatian</span>
+                    <span class="text-[11px] text-[#78716C]">30 hari terakhir</span>
                 </div>
-                <div class="text-3xl font-black mt-2 text-base-content">{{ $stats['total_orang_tua'] }}</div>
-                <div class="text-xs text-base-content/60 mt-1">
-                    <span>Akun wali santri</span>
-                </div>
+                @if($santriPerluPerhatian->isEmpty())
+                    <p class="text-xs text-[#57534E] py-4">
+                        Tidak ada santri dengan ketidakhadiran (Alpa) berulang dalam 30 hari terakhir.
+                    </p>
+                @else
+                    <ul class="divide-y divide-[#E2DFD7]">
+                        @foreach($santriPerluPerhatian as $santri)
+                            <li class="py-2 flex items-center justify-between gap-2 text-xs">
+                                <div class="min-w-0">
+                                    <div class="font-semibold text-[#1C1917] truncate">{{ $santri->nama_lengkap }}</div>
+                                    <div class="text-[11px] text-[#78716C]">{{ $santri->jilid_kelas }}</div>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md bg-[#FEE2E2] text-[#991B1B] border border-[#FCA5A5] font-semibold tabular-nums shrink-0">
+                                    {{ $santri->alpa_count }}x Alpa
+                                </span>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
             </div>
-        </div>
-
-        <!-- Stat: Total User -->
-        <div class="card bg-base-100 shadow-sm border border-base-300">
-            <div class="card-body p-5">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-base-content/60 uppercase tracking-wider">Total User</span>
-                    <div class="p-2 rounded-xl bg-amber-100 text-amber-700">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
-                    </div>
-                </div>
-                <div class="text-3xl font-black mt-2 text-base-content">{{ $stats['total_guru'] + $stats['total_orang_tua'] + 1 }}</div>
-                <div class="text-xs text-base-content/60 mt-1">
-                    <span>Seluruh pengguna sistem</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Quick Actions -->
-    <div class="card bg-base-100 shadow-sm border border-base-300">
-        <div class="card-body p-6">
-            <h2 class="card-title text-base font-bold mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                Aksi Cepat
-            </h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                <a href="{{ route('superadmin.guru.index') }}" class="btn btn-outline btn-sm hover:bg-purple-50">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                    Kelola Guru
-                </a>
-                <a href="{{ route('superadmin.santri.index') }}" class="btn btn-outline btn-sm hover:bg-emerald-50">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
-                    Kelola Santri
-                </a>
-                <a href="{{ route('superadmin.orang_tua.index') }}" class="btn btn-outline btn-sm hover:bg-blue-50">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-                    Kelola Orang Tua
-                </a>
-                <a href="{{ route('superadmin.surah.index') }}" class="btn btn-outline btn-sm hover:bg-amber-50">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-                    Data Surah
+            <div class="mt-3 pt-2 border-t border-[#E2DFD7] text-right">
+                <a href="{{ route('superadmin.santri.index') }}" class="text-xs font-semibold text-[#2D5A3D] hover:underline">
+                    Lihat Data Santri →
                 </a>
             </div>
         </div>
     </div>
 
-    <!-- Info Panel -->
-    <div class="alert alert-info">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-current shrink-0 w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-        <div class="text-sm">
-            <h3 class="font-bold">Informasi SuperAdmin</h3>
-            <div class="text-xs">Anda memiliki akses penuh untuk mengelola semua master data. Guru hanya dapat mengakses presensi dan setoran hafalan.</div>
+    <!-- Grafik Sederhana & Relevan -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Tren Kehadiran 4 Minggu Terakhir -->
+        <div class="tpq-card p-5">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h2 class="text-sm font-bold text-[#1C1917]">Tren Kehadiran 4 Minggu Terakhir</h2>
+                    <p class="text-xs text-[#78716C]">Persentase kehadiran (Hadir) per pekan</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-3 items-end h-36 pt-4">
+                @foreach($trenKehadiran as $week)
+                    <div class="flex flex-col items-center justify-end h-full gap-1.5">
+                        <span class="text-xs font-semibold text-[#1C1917] tabular-nums">{{ $week['percent'] }}%</span>
+                        <div class="w-full max-w-12 bg-[#F3F1EC] rounded-md h-24 flex items-end overflow-hidden border border-[#E2DFD7]">
+                            <div class="w-full bg-[#2D5A3D] rounded-t-sm transition-all" style="height: {{ max(4, $week['percent']) }}%"></div>
+                        </div>
+                        <span class="text-[11px] text-[#78716C] tabular-nums">{{ $week['label'] }}</span>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+        <!-- Distribusi Santri per Jilid -->
+        <div class="tpq-card p-5">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h2 class="text-sm font-bold text-[#1C1917]">Distribusi Santri per Jilid / Kelas</h2>
+                    <p class="text-xs text-[#78716C]">Sebaran {{ $stats['santri_aktif'] }} santri aktif saat ini</p>
+                </div>
+            </div>
+
+            @if($distribusiJilid->isEmpty())
+                <p class="text-xs text-[#78716C] py-6 text-center">Belum ada data santri aktif.</p>
+            @else
+                <div class="space-y-2.5">
+                    @foreach($distribusiJilid as $row)
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="w-20 font-medium text-[#57534E] shrink-0">{{ $row['label'] }}</span>
+                            <div class="flex-1 h-2.5 bg-[#F3F1EC] rounded-full overflow-hidden border border-[#E2DFD7]">
+                                <div class="h-full bg-[#2D5A3D] rounded-full" style="width: {{ $row['percent'] }}%"></div>
+                            </div>
+                            <span class="w-16 text-right font-semibold text-[#1C1917] tabular-nums shrink-0">{{ $row['count'] }} ({{ $row['percent'] }}%)</span>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </div>
+
+    <!-- Ringkasan Master Data (Sekunder) -->
+    <div class="tpq-card p-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2DFD7]">
+            <a href="{{ route('superadmin.santri.index') }}" class="flex items-center justify-between px-2 py-1 hover:bg-[#FAF9F6] rounded-md transition-colors">
+                <div>
+                    <div class="text-[11px] font-medium text-[#78716C]">Santri Aktif</div>
+                    <div class="text-lg font-bold text-[#1C1917] tabular-nums">{{ $stats['santri_aktif'] }} <span class="text-xs font-normal text-[#78716C]">/ {{ $stats['total_santri'] }}</span></div>
+                </div>
+                <span class="text-xs text-[#2D5A3D] font-semibold">Kelola →</span>
+            </a>
+            <a href="{{ route('superadmin.guru.index') }}" class="flex items-center justify-between px-2 py-1 sm:pl-4 hover:bg-[#FAF9F6] rounded-md transition-colors">
+                <div>
+                    <div class="text-[11px] font-medium text-[#78716C]">Data Guru</div>
+                    <div class="text-lg font-bold text-[#1C1917] tabular-nums">{{ $stats['total_guru'] }}</div>
+                </div>
+                <span class="text-xs text-[#2D5A3D] font-semibold">Kelola →</span>
+            </a>
+            <a href="{{ route('superadmin.orang_tua.index') }}" class="flex items-center justify-between px-2 py-1 sm:pl-4 hover:bg-[#FAF9F6] rounded-md transition-colors">
+                <div>
+                    <div class="text-[11px] font-medium text-[#78716C]">Data Wali Santri</div>
+                    <div class="text-lg font-bold text-[#1C1917] tabular-nums">{{ $stats['total_orang_tua'] }}</div>
+                </div>
+                <span class="text-xs text-[#2D5A3D] font-semibold">Kelola →</span>
+            </a>
+            <a href="{{ route('superadmin.surah.index') }}" class="flex items-center justify-between px-2 py-1 sm:pl-4 hover:bg-[#FAF9F6] rounded-md transition-colors">
+                <div>
+                    <div class="text-[11px] font-medium text-[#78716C]">Referensi Surah</div>
+                    <div class="text-lg font-bold text-[#1C1917] tabular-nums">{{ $stats['total_surah'] }}</div>
+                </div>
+                <span class="text-xs text-[#2D5A3D] font-semibold">Lihat →</span>
+            </a>
         </div>
     </div>
 </div>

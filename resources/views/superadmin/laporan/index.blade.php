@@ -32,8 +32,8 @@
                             5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
                             9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember'
                         ];
-                        $curBulan = request('bulan', $currentMonth);
-                        $curTahun = request('tahun', $currentYear);
+                        $curBulan = $currentMonth;
+                        $curTahun = $currentYear;
                     @endphp
                     @foreach($months as $num => $name)
                         <option value="{{ $num }}" {{ $curBulan == $num ? 'selected' : '' }}>{{ $name }}</option>
@@ -90,10 +90,10 @@
                                     {{ $months[$curBulan] }} {{ $curTahun }}
                                 </td>
                                 <td class="text-center">
-                                    <a href="{{ route('superadmin.laporan.rapor', [$santri, 'bulan' => $curBulan, 'tahun' => $curTahun]) }}" target="_blank" class="btn btn-xs btn-primary bg-emerald-600 hover:bg-emerald-700 text-white font-bold gap-1 shadow-sm">
+                                    <a href="{{ route('superadmin.laporan.rapor', [$santri, 'bulan' => $curBulan, 'tahun' => $curTahun]) }}" target="_blank" class="btn btn-xs btn-primary rounded-md font-semibold gap-1">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
-                        Cetak PDF
-                    </a>
+                                        Cetak PDF
+                                    </a>
                 </td>
                             </tr>
                         @empty
