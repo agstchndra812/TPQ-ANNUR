@@ -18,9 +18,9 @@
         <!-- Page Content -->
         <div class="drawer-content flex flex-col min-h-screen min-w-0">
             <!-- Navbar -->
-            <header class="navbar bg-white border-b border-[#E2DFD7] sticky top-0 z-30 px-3 sm:px-6 gap-2">
+            <header class="navbar bg-white border-b border-[#E2DFD7] sticky top-0 z-40 px-3 sm:px-6 gap-2">
                 <div class="flex-none lg:hidden">
-                    <label for="guru-drawer" aria-label="open sidebar" class="btn btn-square btn-ghost btn-sm">
+                    <label for="guru-drawer" aria-label="Buka menu navigasi" class="btn btn-square btn-ghost btn-sm">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-5 h-5 stroke-current"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                     </label>
                 </div>
@@ -30,31 +30,35 @@
                     <span class="text-xs text-[#78716C] hidden md:inline shrink-0">Panel Guru / Ustadz</span>
                 </div>
 
-                <div class="flex-none flex gap-3 items-center pr-1">
+                <div class="flex-none flex gap-2 sm:gap-3 items-center pr-0.5">
                     <div class="text-right hidden sm:block">
                         <div class="font-semibold text-sm leading-tight text-[#1C1917]">{{ Auth::user()->name }}</div>
                         <span class="inline-block text-[11px] font-medium text-[#2D5A3D] bg-[#EBF2ED] border border-[#C2D6C8] px-1.5 py-0.5 rounded mt-0.5">Guru / Ustadz</span>
                     </div>
                     
-                    <div class="dropdown dropdown-end">
-                        <div tabindex="0" role="button" class="flex items-center justify-center w-9 h-9 rounded-full bg-[#2D5A3D] text-white font-semibold text-xs leading-none cursor-pointer hover:bg-[#234730] transition-colors select-none">
+                    <div class="relative" data-account-menu>
+                        <button type="button"
+                                data-account-menu-trigger
+                                aria-expanded="false"
+                                aria-haspopup="true"
+                                aria-label="Menu akun"
+                                class="flex items-center justify-center w-9 h-9 rounded-full bg-[#2D5A3D] text-white font-semibold text-xs leading-none cursor-pointer hover:bg-[#234730] active:bg-[#1E402B] transition-colors select-none">
                             {{ Auth::user()->initials() }}
+                        </button>
+                        <div data-account-menu-panel
+                             class="hidden absolute right-0 mt-2 z-50 w-56 max-w-[calc(100vw-1.5rem)] bg-white rounded-lg border border-[#E2DFD7] shadow-lg overflow-hidden">
+                            <div class="px-3.5 py-2.5 border-b border-[#E2DFD7] bg-[#FAF9F6]">
+                                <span class="font-semibold text-sm text-[#1C1917] block truncate">{{ Auth::user()->name }}</span>
+                                <span class="text-xs text-[#78716C] block truncate">{{ Auth::user()->email }}</span>
+                            </div>
+                            <form method="POST" action="{{ route('logout') }}" class="p-1.5">
+                                @csrf
+                                <button type="submit" class="w-full px-3 py-2.5 rounded-md text-sm font-semibold text-[#B91C1C] hover:bg-[#FEE2E2] active:bg-[#FCA5A5]/40 transition-colors flex items-center gap-2 text-left cursor-pointer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                                    Keluar
+                                </button>
+                            </form>
                         </div>
-                        <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-50 p-2 shadow-md bg-white rounded-lg w-56 border border-[#E2DFD7]">
-                            <li class="menu-title px-3 py-2 border-b border-[#E2DFD7]">
-                                <span class="font-semibold text-[#1C1917] block truncate">{{ Auth::user()->name }}</span>
-                                <span class="text-xs text-[#78716C] block truncate font-normal">{{ Auth::user()->email }}</span>
-                            </li>
-                            <li class="mt-1">
-                                <form method="POST" action="{{ route('logout') }}" class="w-full">
-                                    @csrf
-                                    <button type="submit" class="text-[#B91C1C] font-medium w-full text-left py-2 flex items-center gap-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
-                                        Keluar
-                                    </button>
-                                </form>
-                            </li>
-                        </ul>
                     </div>
                 </div>
             </header>
@@ -73,24 +77,24 @@
         </div>
 
         <!-- Sidebar / Drawer -->
-        <div class="drawer-side z-40">
-            <label for="guru-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
-            <aside class="bg-white border-r border-[#E2DFD7] w-68 max-w-[85vw] min-h-screen flex flex-col justify-between">
-                <div>
-                    <!-- Brand Logo -->
-                    <div class="px-5 py-4 border-b border-[#E2DFD7] flex items-center gap-3 bg-[#2D5A3D] text-white">
-                        <div class="p-2 bg-white/15 rounded-lg">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h1 class="font-bold text-base tracking-wide leading-tight">TPQ ANNUR</h1>
-                            <p class="text-[11px] text-white/80">Panel Guru / Ustadz</p>
-                        </div>
+        <div class="drawer-side z-50">
+            <label for="guru-drawer" aria-label="Tutup menu navigasi" class="drawer-overlay"></label>
+            <aside class="bg-white border-r border-[#E2DFD7] w-68 max-w-[85vw] h-dvh max-h-dvh flex flex-col">
+                <!-- Brand Logo -->
+                <div class="px-5 py-4 border-b border-[#E2DFD7] flex items-center gap-3 bg-[#2D5A3D] text-white shrink-0">
+                    <div class="p-2 bg-white/15 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
                     </div>
+                    <div class="min-w-0">
+                        <h1 class="font-bold text-base tracking-wide leading-tight">TPQ ANNUR</h1>
+                        <p class="text-[11px] text-white/80">Panel Guru / Ustadz</p>
+                    </div>
+                </div>
 
-                    <!-- Navigation Links -->
+                <!-- Navigation Links -->
+                <div class="flex-1 overflow-y-auto overscroll-contain">
                     <ul class="menu p-3 gap-1 text-sm font-medium">
                         <li>
                             <a href="{{ route('guru.dashboard') }}" class="rounded-lg {{ request()->routeIs('guru.dashboard') ? 'bg-[#2D5A3D] text-white font-semibold' : 'text-[#57534E] hover:bg-[#F3F1EC]' }}">
@@ -121,10 +125,10 @@
                     </ul>
                 </div>
 
-                <div class="p-4 border-t border-[#E2DFD7]">
+                <div class="p-4 border-t border-[#E2DFD7] shrink-0 bg-white">
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="btn btn-outline btn-error btn-sm w-full rounded-lg">
+                        <button type="submit" class="btn btn-outline btn-error btn-sm w-full rounded-lg min-h-[38px]">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
                             Keluar
                         </button>
@@ -133,6 +137,44 @@
             </aside>
         </div>
     </div>
+
+    <script>
+        (function () {
+            document.querySelectorAll('[data-account-menu]').forEach(function (menu) {
+                const trigger = menu.querySelector('[data-account-menu-trigger]');
+                const panel = menu.querySelector('[data-account-menu-panel]');
+                if (!trigger || !panel) return;
+
+                const close = function () {
+                    panel.classList.add('hidden');
+                    trigger.setAttribute('aria-expanded', 'false');
+                };
+
+                trigger.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const isOpen = !panel.classList.contains('hidden');
+                    if (isOpen) {
+                        close();
+                    } else {
+                        panel.classList.remove('hidden');
+                        trigger.setAttribute('aria-expanded', 'true');
+                    }
+                });
+
+                document.addEventListener('click', function (e) {
+                    if (!menu.contains(e.target)) {
+                        close();
+                    }
+                });
+
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') {
+                        close();
+                    }
+                });
+            });
+        })();
+    </script>
 
     <!-- Alert Popup Component -->
     <x-alert-popup />
