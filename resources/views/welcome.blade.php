@@ -121,7 +121,7 @@
                                 <div class="text-3xl font-black text-white mt-1">{{ $stats['santri_aktif'] }}</div>
                             </div>
                             <div class="p-4 rounded-xl bg-white/10 border border-white/10">
-                                <div class="text-xs text-emerald-100/80">Guru / Ustadz</div>
+                                <div class="text-xs text-emerald-100/80">Guru</div>
                                 <div class="text-3xl font-black text-white mt-1">{{ $stats['total_guru'] }}</div>
                             </div>
                             <div class="p-4 rounded-xl bg-white/10 border border-white/10">
@@ -135,7 +135,7 @@
                         </div>
 
                         <p class="text-xs text-emerald-100/80 leading-relaxed">
-                            Terhubung langsung untuk Kepala TPQ, Ustadz/Ustadzah, dan Wali Santri dalam satu portal terpadu.
+                            Terhubung langsung untuk Admin, Guru, dan Wali Santri dalam satu portal terpadu.
                         </p>
                     </div>
                 </div>
@@ -163,14 +163,14 @@
                     <div class="card bg-base-200/60 border border-base-300">
                         <div class="card-body p-4">
                             <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-sm">1</div>
-                            <h3 class="font-bold text-sm mt-2">Kepala TPQ (SuperAdmin)</h3>
+                            <h3 class="font-bold text-sm mt-2">Admin</h3>
                             <p class="text-xs text-base-content/70">Mengelola data guru, santri, wali santri, & rapor resmi.</p>
                         </div>
                     </div>
                     <div class="card bg-base-200/60 border border-base-300">
                         <div class="card-body p-4">
                             <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-sm">2</div>
-                            <h3 class="font-bold text-sm mt-2">Guru / Ustadz & Ustadzah</h3>
+                            <h3 class="font-bold text-sm mt-2">Guru</h3>
                             <p class="text-xs text-base-content/70">Mencatat presensi harian & penilaian setoran hafalan.</p>
                         </div>
                     </div>
@@ -283,7 +283,7 @@
         <div class="max-w-4xl mx-auto px-4 text-center space-y-4">
             <h2 class="text-2xl sm:text-3xl font-black">Siap Memantau Perkembangan Santri?</h2>
             <p class="text-sm sm:text-base text-emerald-100 max-w-xl mx-auto">
-                Masuk menggunakan akun Kepala TPQ, Guru/Ustadzah, atau Wali Santri yang telah terdaftar.
+                Masuk menggunakan akun Admin, Guru, atau Wali Santri yang telah terdaftar.
             </p>
             <div class="pt-2">
                 @auth
@@ -313,7 +313,7 @@
             <div class="space-y-2 text-xs text-base-content/75">
                 <div class="font-bold text-sm text-base-content">Alamat & Kontak</div>
                 <p>Ciapus, Kec. Tamansari, Kab. Bogor, Jawa Barat 16610</p>
-                <p>Telp / WhatsApp: <span class="font-semibold">0812-0000-0000</span></p>
+                <p>Telp / WhatsApp: <span class="font-semibold">0812-8324-275</span></p>
             </div>
 
             <div class="space-y-2 text-xs text-base-content/75">

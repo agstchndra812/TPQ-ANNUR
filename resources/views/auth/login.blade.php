@@ -82,7 +82,7 @@
                 </div>
 
                 <div id="forgot-password-note" class="hidden p-2.5 rounded-lg bg-[#FAF9F6] border border-[#E2DFD7] text-[11px] text-[#57534E]">
-                    Untuk mengatur ulang kata sandi, silakan hubungi Kepala TPQ / Pengurus TPQ Annur Bogor.
+                    Untuk mengatur ulang kata sandi, silakan hubungi Admin TPQ Annur Bogor.
                 </div>
 
                 <button type="submit" class="btn btn-primary w-full rounded-lg font-semibold text-sm">
@@ -94,11 +94,11 @@
             <div class="mt-6 pt-4 border-t border-[#E2DFD7]">
                 <p class="text-[11px] font-semibold text-[#78716C] text-center mb-2">Login Cepat Demo (Pengujian):</p>
                 <div class="grid grid-cols-3 gap-2 text-xs">
-                    <button type="button" onclick="fillAccount('kepala@tpqannur.com', 'admin123')" class="btn btn-outline btn-xs rounded-md border-[#CFCAC0] text-[#1C1917] hover:bg-[#F3F1EC]" title="Kepala TPQ / SuperAdmin">
-                        Kepala TPQ
+                    <button type="button" onclick="fillAccount('kepala@tpqannur.com', 'admin123')" class="btn btn-outline btn-xs rounded-md border-[#CFCAC0] text-[#1C1917] hover:bg-[#F3F1EC]" title="Admin">
+                        Admin
                     </button>
-                    <button type="button" onclick="fillAccount('ustadzah.fatimah@tpqannur.com', 'guru123')" class="btn btn-outline btn-xs rounded-md border-[#C2D6C8] text-[#1E402B] hover:bg-[#EBF2ED]" title="Guru / Ustadzah">
-                        Ustadzah
+                    <button type="button" onclick="fillAccount('ustadzah.fatimah@tpqannur.com', 'guru123')" class="btn btn-outline btn-xs rounded-md border-[#C2D6C8] text-[#1E402B] hover:bg-[#EBF2ED]" title="Guru">
+                        Guru
                     </button>
                     <button type="button" onclick="fillAccount('budi.rahman@gmail.com', 'ortu123')" class="btn btn-outline btn-xs rounded-md border-[#F5D08A] text-[#92400E] hover:bg-[#FEF3C7]" title="Wali Santri">
                         Wali Santri

@@ -13,17 +13,17 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        // SuperAdmin - Kepala TPQ
+        // Admin (SuperAdmin)
         User::updateOrCreate(
             ['email' => 'kepala@tpqannur.com'],
             [
-                'name' => 'H. Ahmad Solichin, S.Pd.I',
+                'name' => 'Admin',
                 'password' => Hash::make('admin123'),
                 'role' => 'superadmin',
             ]
         );
 
-        $this->command->info('✓ SuperAdmin created: kepala@tpqannur.com / admin123');
+        $this->command->info('✓ Admin created: kepala@tpqannur.com / admin123');
 
         // Guru - Ustadzah
         User::updateOrCreate(

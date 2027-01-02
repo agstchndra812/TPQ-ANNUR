@@ -1,6 +1,6 @@
 @extends('layouts.superadmin')
 
-@section('title', 'Dashboard Kepala TPQ')
+@section('title', 'Dashboard Admin')
 
 @section('content')
 <div class="space-y-6">

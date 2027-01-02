@@ -27,10 +27,10 @@ class DatabaseSeeder extends Seeder
         $this->command->info('');
         $this->command->info('📋 Login Credentials (Demo Accounts):');
         $this->command->info('');
-        $this->command->info('👤 SuperAdmin (Kepala TPQ):');
+        $this->command->info('👤 Admin (SuperAdmin):');
         $this->command->info('   Email    : kepala@tpqannur.com');
         $this->command->info('   Password : admin123');
-        $this->command->info('   Nama     : H. Ahmad Solichin, S.Pd.I');
+        $this->command->info('   Nama     : Admin');
         $this->command->info('');
         $this->command->info('👨‍🏫 Guru (Ustadzah):');
         $this->command->info('   Email    : ustadzah.fatimah@tpqannur.com');

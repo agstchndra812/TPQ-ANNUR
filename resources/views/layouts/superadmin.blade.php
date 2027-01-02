@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') - SuperAdmin TPQ Annur</title>
+    <title>@yield('title', 'Dashboard') - Admin TPQ Annur</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,13 +27,13 @@
                 
                 <div class="flex-1 min-w-0 px-1 sm:px-2 flex items-center gap-2">
                     <span class="font-bold text-sm sm:text-base text-[#1E402B] truncate">TPQ Annur Bogor</span>
-                    <span class="text-xs text-[#78716C] hidden md:inline shrink-0">Panel Kepala TPQ</span>
+                    <span class="text-xs text-[#78716C] hidden md:inline shrink-0">Panel Admin</span>
                 </div>
 
                 <div class="flex-none flex gap-2 sm:gap-3 items-center pr-0.5">
                     <div class="text-right hidden sm:block">
                         <div class="font-semibold text-sm leading-tight text-[#1C1917]">{{ Auth::user()->name }}</div>
-                        <span class="inline-block text-[11px] font-medium text-[#2D5A3D] bg-[#EBF2ED] border border-[#C2D6C8] px-1.5 py-0.5 rounded mt-0.5">Kepala TPQ</span>
+                        <span class="inline-block text-[11px] font-medium text-[#2D5A3D] bg-[#EBF2ED] border border-[#C2D6C8] px-1.5 py-0.5 rounded mt-0.5">Admin</span>
                     </div>
                     
                     <div class="relative" data-account-menu>
@@ -71,7 +71,7 @@
             <!-- Footer -->
             <footer class="footer footer-center p-4 bg-white text-[#78716C] border-t border-[#E2DFD7] text-xs">
                 <div>
-                    <p>© {{ date('Y') }} TPQ Annur Bogor — Panel Kepala TPQ</p>
+                    <p>© {{ date('Y') }} TPQ Annur Bogor — Panel Admin</p>
                 </div>
             </footer>
         </div>
@@ -89,7 +89,7 @@
                     </div>
                     <div class="min-w-0">
                         <h1 class="font-bold text-base tracking-wide leading-tight">TPQ ANNUR</h1>
-                        <p class="text-[11px] text-white/80">Panel Kepala TPQ</p>
+                        <p class="text-[11px] text-white/80">Panel Admin</p>
                     </div>
                 </div>
 

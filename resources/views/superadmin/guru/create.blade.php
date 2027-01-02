@@ -67,7 +67,7 @@
 
     <!-- Info Note -->
     <div class="p-4 rounded-lg bg-[#F3F1EC] border border-[#E2DFD7] max-w-2xl text-xs text-[#57534E]">
-        <strong>Catatan:</strong> Akun guru hanya dapat mengakses menu presensi dan setoran hafalan. Untuk mengelola master data, gunakan akun Kepala TPQ (SuperAdmin).
+        <strong>Catatan:</strong> Akun guru hanya dapat mengakses menu presensi dan setoran hafalan. Untuk mengelola master data, gunakan akun Admin.
     </div>
 </div>
 @endsection
