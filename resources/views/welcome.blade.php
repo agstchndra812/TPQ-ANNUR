@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TPQ Annur Bogor - Taman Pendidikan Al-Qur'an & Monitoring Santri</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-tpq-annur.jpg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-tpq-annur-sm.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-base-100 text-base-content font-sans antialiased">
@@ -25,7 +25,7 @@
     <header class="navbar bg-base-100/95 backdrop-blur-md border-b border-base-200 sticky top-0 z-40 px-4 lg:px-8">
         <div class="max-w-6xl mx-auto w-full flex items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                <img src="{{ asset('images/logo-tpq-annur.jpg') }}" alt="Logo TPQ Annur Bogor" style="width:40px;height:40px;object-fit:cover;" class="rounded-full bg-white border border-emerald-200 shrink-0" />
+                <img src="{{ asset('images/logo-tpq-annur-sm.png') }}" alt="Logo TPQ Annur Bogor" style="width:48px;height:48px;object-fit:contain;" class="rounded-full bg-white shrink-0" />
                 <div>
                     <div class="font-black text-base tracking-wide text-emerald-900 leading-none">TPQ Annur Bogor</div>
                     <div class="text-[11px] text-base-content/60 font-medium mt-0.5">Ciapus, Tamansari</div>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masuk - TPQ Annur Bogor</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-tpq-annur.jpg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-tpq-annur-sm.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
 
         <!-- Logo & Header -->
         <div class="text-center mb-6">
-            <img src="{{ asset('images/logo-tpq-annur.jpg') }}" alt="Logo TPQ Annur Bogor" style="width:80px;height:80px;object-fit:cover;" class="rounded-full bg-white border border-[#E2DFD7] mx-auto mb-3 shadow-sm" />
+            <img src="{{ asset('images/logo-tpq-annur-sm.png') }}" alt="Logo TPQ Annur Bogor" style="width:88px;height:88px;object-fit:contain;" class="rounded-full bg-white mx-auto mb-3 shadow-sm" />
             <h1 class="text-xl font-bold text-[#1C1917] tracking-wide">TPQ ANNUR BOGOR</h1>
             <p class="text-[#78716C] text-xs mt-1">Sistem Monitoring Perkembangan Hafalan & Presensi Santri</p>
         </div>

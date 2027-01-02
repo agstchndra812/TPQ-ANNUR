@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard') - Guru TPQ Annur Bogor</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-tpq-annur.jpg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-tpq-annur-sm.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@
             <aside class="bg-white border-r border-[#E2DFD7] w-68 max-w-[85vw] h-dvh max-h-dvh flex flex-col">
                 <!-- Brand Logo -->
                 <div class="px-5 py-4 border-b border-[#E2DFD7] flex items-center gap-3 bg-[#2D5A3D] text-white shrink-0">
-                    <img src="{{ asset('images/logo-tpq-annur.jpg') }}" alt="Logo TPQ Annur Bogor" style="width:40px;height:40px;object-fit:cover;padding:2px;" class="rounded-full bg-white shrink-0" />
+                    <img src="{{ asset('images/logo-tpq-annur-sm.png') }}" alt="Logo TPQ Annur Bogor" style="width:44px;height:44px;object-fit:contain;" class="rounded-full bg-white shrink-0" />
                     <div class="min-w-0">
                         <h1 class="font-bold text-sm tracking-wide leading-tight truncate">TPQ Annur Bogor</h1>
                         <p class="text-[11px] text-white/80">Panel Guru</p>
