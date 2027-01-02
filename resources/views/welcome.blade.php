@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TPQ Annur Bogor - Taman Pendidikan Al-Qur'an & Monitoring Santri</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-tpq-annur.jpg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-base-100 text-base-content font-sans antialiased">
@@ -25,13 +25,9 @@
     <header class="navbar bg-base-100/95 backdrop-blur-md border-b border-base-200 sticky top-0 z-40 px-4 lg:px-8">
         <div class="max-w-6xl mx-auto w-full flex items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                <div class="p-2 rounded-xl bg-emerald-700 text-white shadow-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                    </svg>
-                </div>
+                <img src="{{ asset('images/logo-tpq-annur.jpg') }}" alt="Logo TPQ Annur Bogor" style="width:40px;height:40px;object-fit:cover;" class="rounded-full bg-white border border-emerald-200 shrink-0" />
                 <div>
-                    <div class="font-black text-base tracking-wide text-emerald-900 leading-none">TPQ ANNUR</div>
+                    <div class="font-black text-base tracking-wide text-emerald-900 leading-none">TPQ Annur Bogor</div>
                     <div class="text-[11px] text-base-content/60 font-medium mt-0.5">Ciapus, Tamansari</div>
                 </div>
             </a>

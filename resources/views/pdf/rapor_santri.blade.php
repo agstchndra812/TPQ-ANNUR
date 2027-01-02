@@ -141,12 +141,16 @@
     <!-- Kop Surat -->
     <table class="header-table">
         <tr>
-            <td class="header-title">
+            <td style="width: 15%; text-align: center; vertical-align: middle;">
+                <img src="{{ public_path('images/logo-tpq-annur.jpg') }}" alt="Logo TPQ Annur Bogor" style="width: 68px; height: 68px;" />
+            </td>
+            <td class="header-title" style="width: 70%; vertical-align: middle;">
                 <h2>TPQ ANNUR BOGOR</h2>
                 <h3>TAMAN PENDIDIKAN AL-QUR'AN ANNUR</h3>
                 <p>Ciapus, Kec. Tamansari, Kab. Bogor, Jawa Barat 16610 | Telp/WA: 0812-8324-275</p>
                 <p>Izin Operasional Kemenag: Kd.10.02/4/PP.00.8/042/2021</p>
             </td>
+            <td style="width: 15%;"></td>
         </tr>
     </table>
     <div class="kop-line"></div>
