@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
         $this->command->info('📋 Login Credentials (Demo Accounts):');
         $this->command->info('');
         $this->command->info('👤 Admin (SuperAdmin):');
-        $this->command->info('   Email    : kepala@tpqannur.com');
+        $this->command->info('   Email    : admin@tpqannur.com');
         $this->command->info('   Password : admin123');
         $this->command->info('   Nama     : Admin');
         $this->command->info('');

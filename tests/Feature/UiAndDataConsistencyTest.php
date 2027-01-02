@@ -139,4 +139,24 @@ class UiAndDataConsistencyTest extends TestCase
 
         $this->assertSame('Juz 1–3', $alBaqarah->juzDisplay());
     }
+
+    public function test_parent_dashboard_does_not_show_100_percent_when_no_presensi_this_month(): void
+    {
+        $parentUser = User::factory()->create(['role' => 'parent']);
+        $orangTua = OrangTua::create(['user_id' => $parentUser->id]);
+        Santri::create([
+            'nis' => '2026888',
+            'nama_lengkap' => 'Santri Tanpa Presensi Bulan Ini',
+            'jenis_kelamin' => 'L',
+            'jilid_kelas' => 'Jilid 1',
+            'orang_tua_id' => $orangTua->id,
+            'status_aktif' => true,
+        ]);
+
+        $this->actingAs($parentUser)
+            ->get(route('parent.dashboard'))
+            ->assertStatus(200)
+            ->assertSee('Belum ada data presensi bulan ini')
+            ->assertDontSee('100%');
+    }
 }

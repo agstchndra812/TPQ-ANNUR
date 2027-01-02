@@ -32,12 +32,12 @@ class AuthAndRbacTest extends TestCase
     public function test_superadmin_can_authenticate_and_redirect_to_superadmin_dashboard(): void
     {
         $superadmin = User::factory()->create([
-            'email' => 'kepala@tpqannur.com',
+            'email' => 'admin@tpqannur.com',
             'role' => 'superadmin',
         ]);
 
         $response = $this->post('/login', [
-            'email' => 'kepala@tpqannur.com',
+            'email' => 'admin@tpqannur.com',
             'password' => 'password',
         ]);
 

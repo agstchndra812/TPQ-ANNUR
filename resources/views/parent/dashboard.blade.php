@@ -88,14 +88,22 @@
             <div class="tpq-card p-4">
                 <span class="text-[11px] font-semibold text-[#78716C] uppercase tracking-wider">Kehadiran ({{ $currentMonthName }})</span>
                 <div class="text-2xl mt-1">
-                    <x-attendance-badge :percentage="$stats['persentaseKehadiran']" size="lg" />
+                    @if($stats['totalPresensi'] > 0 && $stats['persentaseKehadiran'] !== null)
+                        <x-attendance-badge :percentage="$stats['persentaseKehadiran']" size="lg" />
+                    @else
+                        <span class="font-bold text-[#78716C] tabular-nums">-</span>
+                    @endif
                 </div>
-                <div class="flex flex-wrap gap-1.5 mt-2 text-[11px] tabular-nums">
-                    <span class="px-1.5 py-0.5 rounded bg-[#EBF2ED] text-[#1E402B] font-semibold">H: {{ $stats['totalHadir'] }}</span>
-                    <span class="px-1.5 py-0.5 rounded bg-[#F3F1EC] text-[#57534E] font-semibold">I: {{ $stats['totalIzin'] }}</span>
-                    <span class="px-1.5 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] font-semibold">S: {{ $stats['totalSakit'] }}</span>
-                    <span class="px-1.5 py-0.5 rounded bg-[#FEE2E2] text-[#991B1B] font-semibold">A: {{ $stats['totalAlpa'] }}</span>
-                </div>
+                @if($stats['totalPresensi'] > 0)
+                    <div class="flex flex-wrap gap-1.5 mt-2 text-[11px] tabular-nums">
+                        <span class="px-1.5 py-0.5 rounded bg-[#EBF2ED] text-[#1E402B] font-semibold">H: {{ $stats['totalHadir'] }}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-[#F3F1EC] text-[#57534E] font-semibold">I: {{ $stats['totalIzin'] }}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] font-semibold">S: {{ $stats['totalSakit'] }}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-[#FEE2E2] text-[#991B1B] font-semibold">A: {{ $stats['totalAlpa'] }}</span>
+                    </div>
+                @else
+                    <div class="text-[11px] text-[#78716C] mt-2 italic">Belum ada data presensi bulan ini</div>
+                @endif
             </div>
 
             <!-- Setoran Ziyadah (Baru) -->

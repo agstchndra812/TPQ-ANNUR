@@ -138,7 +138,11 @@
                                 <td class="text-center font-bold text-xs text-[#B91C1C] tabular-nums">{{ $alpa }}</td>
                                 <td class="text-center font-bold text-xs text-[#1C1917] tabular-nums">{{ $total }}</td>
                                 <td class="text-center">
-                                    <x-attendance-badge :percentage="$persentase" />
+                                    @if($total > 0)
+                                        <x-attendance-badge :percentage="$persentase" />
+                                    @else
+                                        <span class="text-xs text-[#78716C]">-</span>
+                                    @endif
                                 </td>
                             </tr>
                         @empty

@@ -40,7 +40,8 @@ class DashboardController extends Controller
         $stats = [
             'totalZiyadah' => 0,
             'totalMurajaah' => 0,
-            'persentaseKehadiran' => 0,
+            'totalPresensi' => 0,
+            'persentaseKehadiran' => null,
             'totalHadir' => 0,
             'totalIzin' => 0,
             'totalSakit' => 0,
@@ -82,6 +83,7 @@ class DashboardController extends Controller
                 ->get();
 
             $totalPresensi = $presensiBulanIni->count();
+            $stats['totalPresensi'] = $totalPresensi;
             $stats['totalHadir'] = $presensiBulanIni->where('status', 'Hadir')->count();
             $stats['totalIzin'] = $presensiBulanIni->where('status', 'Izin')->count();
             $stats['totalSakit'] = $presensiBulanIni->where('status', 'Sakit')->count();
@@ -89,7 +91,7 @@ class DashboardController extends Controller
 
             $stats['persentaseKehadiran'] = $totalPresensi > 0
                 ? round(($stats['totalHadir'] / $totalPresensi) * 100, 1)
-                : 100;
+                : null;
 
             // Setoran feed
             $recentSetoran = $activeSantri->setoranHafalan()

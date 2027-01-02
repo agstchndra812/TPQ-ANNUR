@@ -94,7 +94,7 @@
             <div class="mt-6 pt-4 border-t border-[#E2DFD7]">
                 <p class="text-[11px] font-semibold text-[#78716C] text-center mb-2">Login Cepat Demo (Pengujian):</p>
                 <div class="grid grid-cols-3 gap-2 text-xs">
-                    <button type="button" onclick="fillAccount('kepala@tpqannur.com', 'admin123')" class="btn btn-outline btn-xs rounded-md border-[#CFCAC0] text-[#1C1917] hover:bg-[#F3F1EC]" title="Admin">
+                    <button type="button" onclick="fillAccount('admin@tpqannur.com', 'admin123')" class="btn btn-outline btn-xs rounded-md border-[#CFCAC0] text-[#1C1917] hover:bg-[#F3F1EC]" title="Admin">
                         Admin
                     </button>
                     <button type="button" onclick="fillAccount('ustadzah.fatimah@tpqannur.com', 'guru123')" class="btn btn-outline btn-xs rounded-md border-[#C2D6C8] text-[#1E402B] hover:bg-[#EBF2ED]" title="Guru">

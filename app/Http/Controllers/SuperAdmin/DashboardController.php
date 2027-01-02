@@ -82,7 +82,7 @@ class DashboardController extends Controller
 
             return [
                 'label' => $start->format('d/m').'–'.$end->format('d/m'),
-                'percent' => $total > 0 ? round(($hadir / $total) * 100, 1) : 0,
+                'percent' => $total > 0 ? round(($hadir / $total) * 100, 1) : null,
                 'total' => $total,
             ];
         });

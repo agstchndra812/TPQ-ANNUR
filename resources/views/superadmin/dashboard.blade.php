@@ -128,10 +128,14 @@
 
             <div class="grid grid-cols-4 gap-2 sm:gap-3 items-end h-36 pt-4">
                 @foreach($trenKehadiran as $week)
-                    <div class="flex flex-col items-center justify-end h-full gap-1.5 min-w-0">
-                        <span class="text-[11px] sm:text-xs font-semibold text-[#1C1917] tabular-nums">{{ $week['percent'] }}%</span>
+                    <div class="flex flex-col items-center justify-end h-full gap-1.5 min-w-0" title="{{ $week['total'] > 0 ? $week['total'].' presensi tercatat' : 'Belum ada data presensi' }}">
+                        <span class="text-[11px] sm:text-xs font-semibold tabular-nums {{ $week['total'] > 0 ? 'text-[#1C1917]' : 'text-[#78716C]' }}">
+                            {{ $week['total'] > 0 ? $week['percent'].'%' : '-' }}
+                        </span>
                         <div class="w-full max-w-12 bg-[#F3F1EC] rounded-md h-24 flex items-end overflow-hidden border border-[#E2DFD7]">
-                            <div class="w-full bg-[#2D5A3D] rounded-t-sm transition-all" style="height: {{ max(4, $week['percent']) }}%"></div>
+                            @if($week['total'] > 0)
+                                <div class="w-full bg-[#2D5A3D] rounded-t-sm transition-all" style="height: {{ $week['percent'] }}%"></div>
+                            @endif
                         </div>
                         <span class="text-[10px] sm:text-[11px] text-[#78716C] tabular-nums text-center leading-tight">{{ $week['label'] }}</span>
                     </div>

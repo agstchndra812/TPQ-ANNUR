@@ -15,7 +15,7 @@ class UserSeeder extends Seeder
     {
         // Admin (SuperAdmin)
         User::updateOrCreate(
-            ['email' => 'kepala@tpqannur.com'],
+            ['email' => 'admin@tpqannur.com'],
             [
                 'name' => 'Admin',
                 'password' => Hash::make('admin123'),
@@ -23,7 +23,7 @@ class UserSeeder extends Seeder
             ]
         );
 
-        $this->command->info('✓ Admin created: kepala@tpqannur.com / admin123');
+        $this->command->info('✓ Admin created: admin@tpqannur.com / admin123');
 
         // Guru - Ustadzah
         User::updateOrCreate(
